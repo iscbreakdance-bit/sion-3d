@@ -36,7 +36,7 @@ BOUTIQUES = {
     "4": {"parasols": ["creme", "blanc"], "chaises": ["bois_vert", "metal"], "tables": 4, "larg": 11.0},
     "6": {"store": ("rouge",), "larg": 8.0, "parasols": ["blanc", "blanc", "blanc"],
           "chaises": ["rouge", "bois_vert", "bois", "jaune"], "tables": 9, "ardoise": True},
-    "13": {"parasols": ["grege", "grege", "grege"], "chaises": ["bois"], "tables": 7, "larg": 9.0,
+    "13": {"parasols": ["grege", "grege", "grege"], "larg": 9.0,  # tables déjà posées par une autre étape
            "texte": "Brasserie  Croix Fédérale"},
     "14": {"store": ("bleu",), "larg": 12.0, "parasols": ["creme", "creme", "creme"], "chaises": ["bois"], "tables": 5},
     "20": {"store": ("gris",), "larg": 4.5, "texte": "JOHN TAYLOR"},
@@ -128,7 +128,8 @@ def _retirer_generiques(centres):
 
 def appliquer():
     sommets, faces = [], []
-    for o in bpy.data.collections["03_BATIMENTS_OFFICIELS_3D"].objects:
+    for o in [o for nom in ("03_BATIMENTS_OFFICIELS_3D", "44_BATIMENTS_OSM_MANQUANTS")
+              for o in bpy.data.collections[nom].objects if o.type == "MESH"]:
         base, mw = len(sommets), o.matrix_world
         sommets.extend(mw @ v.co for v in o.data.vertices)
         faces.extend([base + i for i in p.vertices] for p in o.data.polygons)

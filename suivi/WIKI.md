@@ -2,6 +2,37 @@
 
 Mis à jour le 31.12.2026. Une ville d'aujourd'hui, un seul fichier Blender. Détail du travail : `AVANCEMENT.md`.
 
+## Priorité depuis le 31.12, 11 h : collecte de données, aucune 3D
+
+### Carte du relevé sur place
+![Relevé](../images/carte_releve.jpg)
+
+Liste : `carte/A_PHOTOGRAPHIER.md`, points téléphone : `carte/releve_sion.gpx`. Refaire avec `06_SCRIPTS/carte_releve.py`.
+
+Fait : catalogue d'assets, 116 fiches dont 60 à photographier (`catalogue_assets/`) ; hashtags (`veille/HASHTAGS_INSTAGRAM_2026-12-31.md`).
+
+Images libres (31.12) : 293 dans `01_REFERENCES/images_libres_2026-12-31` (83 utiles, surtout alentours) ; lot A de 280 en cours dans `photos_libres_lotA_2026-12-31`. La carte changera quand le lot A sera arrivé et trié. Fiches : `quartiers/INDEX.md`.
+
+Plan quartier par quartier : images libres listées, accord de l'auteur, téléchargement, fiche du quartier, mise à jour de la carte ; ce qui reste vide va sur la liste du relevé.
+
+En cours : , liste des images libres à télécharger (accord nécessaire), alentours, montagnes, golf et chantiers, vidéos de drone.
+
+## Carte par quartier
+![Carte](../images/carte_zones.jpg)
+
+Vert : le plus avancé. Orange : en partie. Rouge : volumes seulement. Refaire avec `06_SCRIPTS/carte_zones.py`.
+Tous les quartiers ont une fiche (`veille/`) :
+
+| Fiche | Quartiers | À retenir |
+|---|---|---|
+| ZONES_OUEST | St-Guérin, Ancien Stand, Blancherie, Potences, Corbassière, Ronquoz | église St-Guérin bien documentée ; façades presque inconnues aux Ronquoz |
+| ZONES_EST | Vissigen, stade, Grand et Petit-Champsec, Maragnénaz | cylindre rose du cours Roger Bonvin à vérifier ; immeubles 2023-2026 |
+| ZONES_VILLAGES | Bramois, Uvrier, Turin, Salins, Les Agettes | Salins (2013) et Les Agettes (2017) sont dans la commune ; photos manquantes |
+| ZONES_NORD_SUDOUEST | Platta, Gravelone, Sitterie, La Muraz, Valère, Châteauneuf, aéroport, Pont-de-la-Morge, Îles | Îles puis Châteauneuf à modéliser en premier |
+
+## Lieux à couvrir
+`veille/ELEMENTS_A_REPRODUIRE_2026-12-31.md` (liste et sources ouvertes). Plus gros manques : intérieurs publics, détail du stade, passages sous voies de la gare, passants et véhicules.
+
 ## État du modèle
 
 | Partie | État | Manque |
@@ -34,17 +65,30 @@ Mis à jour le 31.12.2026. Une ville d'aujourd'hui, un seul fichier Blender. Dé
 - `01_REFERENCES/photos_libres_quartiers_2026-12-31/` : environ 263 photos libres, auteurs et licences dans les `SOURCES.csv`.
 - Autres dossiers : photos de façades, d'ouvrages, de terrain, historiques et modernes.
 
-## Missions en cours (31.12, 10 h)
+## Résultats du 31.12, fin de matinée
 
-| Mission | Rapport attendu |
+| Rapport (`veille/`) | À retenir |
 |---|---|
-| Façades des autres rues du centre | CENTRE_FACADES_2026-12-31 |
-| Gare et abords | GARE_2026-12-31 |
-| Comptes de la ville et hashtags publics, sans connexion | COMPTES_VILLE_HASHTAGS_2026-12-31 |
-| Bâtiments récents manquants | BATIMENTS_MANQUANTS_2026-12-31 |
+| CENTRE_FACADES_2026-12-31 | étages et commerces par numéro (Lausanne, Conthey, Midi, Planta) ; section 7 : vues de Porte-Neuve et Remparts trouvées (droits réservés, inspiration seulement), photos à prendre listées ; numéros à revérifier |
+| GARE_2026-12-31 | quai 1 : 336 m, quai central : 443 m (trop court dans le modèle) ; horloges et entrées de passages absentes |
+| COMPTES_VILLE_HASHTAGS_2026-12-31 | fiches « Acclimatasion » (travaux 2024-2025 datés), album « Sion aujourd'hui » ; hashtags derrière une connexion |
+| BATIMENTS_MANQUANTS_2026-12-31 | manquent surtout campus santé, extension de l'hôpital, Préjeux 29-45, Casernes 59 et 61 (à confirmer dans le .blend) |
+
+## Prochains ajouts possibles au modèle (rien fait, accord avant enregistrement)
+1. Devantures du Grand-Pont (essai en cours).
+2. Quai central à 443 m, horloges, entrées des passages.
+3. Bâtiments manquants.
+
+## Missions lancées à 11 h
+| Mission | Rapport |
+|---|---|
+| Reste des lieux et vues aériennes | inventaire complété |
+| Golf, chantiers, hôpital | GOLF_CHANTIERS_HOPITAL_2026-12-31 |
+| Montagnes et horizon | MONTAGNES_HORIZON_2026-12-31 |
+| Vidéos de drone | VIDEOS_DRONE_2026-12-31 |
 
 ## Règles des recherches
 Pages publiques lisibles sans compte ; pas de collecte automatique, pas de capture Google, aucune donnée sur des particuliers ; téléchargement seulement avec accord. Crédits des rendus : © swisstopo, © OpenStreetMap contributors (ODbL).
 
 ## Commits (toutes les 3 heures)
-- commit 2026-12-31 09:30
+- commit 2026-12-31 09:45

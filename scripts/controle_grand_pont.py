@@ -36,7 +36,7 @@ dv.BATIMENTS = (*dv.BATIMENTS, "18_FACADES", "21_DETAILS_MONUMENTS", "22_RUES_VI
                 "26_LIEUX_VIEILLE_VILLE", "27_CORRECTIONS", "28_BALCONS_DRAPEAUX", "31_MURS_OSM", "33_MOBILIER_OSM",
                 "35_PAVAGE", "37_LAMPADAIRES", "38_DETAILS_RUE", "39_BORDURES_LIGNES", "41_ZONE_TEST_GRAND_PONT",
                 "44_BATIMENTS_OSM_MANQUANTS", "45_PERSONNAGES", "46_PLANTES", "50_GRENETTE", "51_BORNES_GRAND_PONT",
-                "54_MENUISERIES", "55_REZ_GRAND_PONT", "56_CASINO_N4")
+                "54_MENUISERIES", "55_REZ_GRAND_PONT", "56_CASINO_N4", "58_FONTAINE_LION")
 print("RAPPORT allègement en cours", flush=True)
 dv.alleger({"GP": ((-22.0, 255.0), 45)})  # objets à plus de 180 m masqués
 
@@ -69,10 +69,11 @@ if "essai" in sys.argv:
 if "devantures" in sys.argv:
     import essai_devantures_gp
     essai_devantures_gp.appliquer()
-    VUES = (("DV_sud", rue(-22, 205, 1.8), rue(-12, 238, 2.6), 24),
-            ("DV_n6", rue(-21, 252, 1.8), rue(-8, 234, 2.8), 24),
-            ("DV_milieu", rue(-28, 282, 1.9), rue(-27, 325, 3.0), 26),
-            ("DV_croix", rue(-27, 297, 1.8), rue(-45, 292, 2.6), 22))
+    VUES = (("DV_pharmacie", rue(-19, 193, 1.8), rue(-9, 203, 2.6), 24),
+            ("DV_n6", rue(-24, 252, 1.8), rue(-12, 233, 2.6), 24),
+            ("DV_grenette", rue(-32, 310, 1.8), rue(-20, 328, 2.6), 22),
+            ("DV_delice", rue(-30, 392, 1.8), rue(-19, 403, 2.8), 26),
+            ("DV_croix", rue(-31, 286, 1.8), rue(-45, 295, 2.8), 22))
 
 sc = bpy.context.scene
 commun.credit(sc)
