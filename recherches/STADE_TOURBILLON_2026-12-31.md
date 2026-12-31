@@ -16,14 +16,14 @@ La correspondance se déduit de la position et de l'inscription « le NORD » au
 | n° | Dans le modèle | Ce que montrent les sources | Preuve | Sûreté |
 |---|---|---|---|---|
 | 1 | Sièges gris sur la tribune **NE** (travées 0 à 3) | Tribune Est **toute rouge**, avec les lettres blanches **« SION »** au centre (une lettre par bloc) | photos Commons 1, 2, 5 (2015) | haute |
-| 2 | Tribune **SE** toute rouge | **Moitié est grise** (environ 3,5 travées sur 8), reste rouge | photos 2014 et 2020, photo 1 (2015) | haute |
+| 2 | Tribune **SE** toute rouge | **Bout est sans sièges** (environ 3 travées sur 8) : terrasse en **béton gris**, places debout des visiteurs ; reste rouge | photos 2014, 2015, 2020, **2025** ; plan du club ; [Football Tripper](https://footballtripper.com/switzerland/sion-stadium/) | haute |
 | 3 | Tribune **SO** : bas tout rouge, centre du haut gris | Presque l'inverse : bas **gris-vert** ; au-dessus, centre **rouge** et côtés gris-vert ; rangée haute de sièges clairs sous les loges | photo 8 (2015), `Tribuneest2014.png` | haute |
-| 4 | Tribune **NO** toute rouge | Gradins **gris** (béton, peu ou pas de sièges) en juillet 2015. Des sièges y auraient été posés en août 2015 (Wikipédia FR), couleur inconnue | photo 1 (2015) | moyenne — **photo à prendre** |
+| 4 | Tribune **NO** toute rouge | Tribune de supporters **debout** (bloc B) : **gradins en béton gris** dans la partie basse. Partie haute cachée par le public en 2025 ; des sièges posés en 2015 selon Wikipédia FR | photos 2015 et 2025 ; plan | haute (bas), à vérifier (haut) |
 | 5 | Têtes de mâts : panneau rectangulaire 4,4 × 3 m | **Couronne octogonale** (plateforme en treillis) d'environ 6 m de large, portant les projecteurs | orthophoto, photos | haute (forme), estimé (taille) |
 | 6 | Cylindre clair de **14 m** | Il dépasse nettement le toit principal (13,6 m). Hauteur **18 à 25 m (estimé)** ; le modèle de surface donne 24,7 m vers x 1159, y 139 | photos 2014/2020, swissSURFACE3D | moyenne ; position à revoir de quelques mètres |
 | 7 | Mâts de **35 m** (supposés) | **Environ 38 m (estimé, ± 3 m)** : 37,7 / 38,0 / 38,3 / 39,5 m pour les quatre | calcul sur une photo (voir § 4) | moyenne |
-| 8 | Rien au bord des toits | **Petits projecteurs** au bord côté pelouse des toits (environ un par travée sur NE et NO ; rampes sur SO) | orthophoto, photo de nuit | haute |
-| 9 | Pas d'écran | **Écran géant** dans l'angle est, entre tribunes Est et Sud (depuis 2012) | photos 2015 ; Wikipédia FR | haute |
+| 8 | Rien au bord ni sur les toits | **Petits projecteurs** au bord côté pelouse des toits, et **lampadaires courts** (2 à 3 lampes) qui dépassent au-dessus des toits, y compris sur la tribune principale | orthophoto, photos 2025 | haute |
+| 9 | Pas d'écran | **Écran géant** dans l'angle entre les tribunes Est et Sud (2015). En juillet 2025, un écran est aussi visible près de l'angle Nord-Est : peut-être provisoire (Euro féminin) | photos 2015 et 2025 | haute (angle Sud-Est) |
 | 10 | Pas de bancs | **Deux abris de joueurs** (armature rouge, toit arrondi, sièges gris-vert) devant la tribune principale, et l'entrée du tunnel entre les deux | photos 5 et 8 | haute |
 | 11 | Toit SO : 4 champs de panneaux, rectangle simple | **5 champs** de panneaux ; les **deux bouts** sont des carrés qui débordent plus que le milieu | orthophoto | moyenne |
 | 12 | Aucune enceinte | **Portails métalliques jaunes** aux angles, clôtures, inscription **« le NORD »** au dos de la tribune NO | photos 2009 à 2014 | haute |
@@ -114,7 +114,7 @@ Puissance, lux, nombre de projecteurs par mât : introuvable.
 **Adresse** : rue des Echutes 38 (Stadium Traveller).
 **Entrées** : aucune liste officielle trouvée. Tourniquets depuis 2012 (Wikipédia FR). Les avis d'avant-match parlent d'une ouverture des portes du **Gradin Nord** 15 minutes avant les autres secteurs.
 **Parking les jours de match** : le club conseillerait le parking de l'hôpital et la passerelle ([exemple d'avis](https://www.fcsion.ch/fr/news/fc-sion--bsc-yb--les-infos-pratiques-4833)) — résumé de recherche, pages non ouvertes.
-Le plan officiel des secteurs n'a pas été trouvé (le site `fc-sion.ch` a un certificat invalide ; le site du club est `fcsion.ch`).
+Le plan des secteurs du club est trouvé : voir § 9.
 
 ---
 
@@ -138,13 +138,13 @@ Adresse d'une photo : `https://commons.wikimedia.org/wiki/File:` suivi du nom (e
 CC BY et CC BY-SA demandent de citer l'auteur ; CC BY-SA demande aussi de partager sous la même licence.
 **Note sur une erreur du projet.** `PHOTOS_OUVRAGES/SOURCES.csv` a deux lignes pour `Stade_de_Tourbillon.jpg` (Tiia Monto et Jamcib). Les deux noms Commons ne diffèrent que par les majuscules : un seul fichier existe, et c'est la photo de **Jamcib (2009)**. La ligne « Tiia Monto » est fausse.
 
-Rien n'a été ajouté au dossier du projet. Panoramax n'a pas été interrogé pour le stade.
+Rien n'a été ajouté au dossier du projet. Des photos plus récentes (2025) sont listées au § 9.
 
 ---
 
 ## 7. Photos que l'auteur devra prendre
 
-Toutes les photos libres datent de 2009 à 2020. Avant ou après un match, ou depuis la rue et le château :
+Les photos libres datent de 2009 à 2025 ; aucune ne montre le dos des tribunes après 2014. Avant ou après un match, ou depuis la rue et le château :
 
 1. **Gradin Nord vu de l'intérieur** (sièges ou béton, couleur).
 2. **Gradin Sud entier** de face (limite entre gris et rouge).
@@ -162,7 +162,45 @@ Toutes les photos libres datent de 2009 à 2020. Avant ou après un match, ou de
 ## 8. Résumé
 
 - La **forme** du stade dans le modèle est bonne : tribunes, travées, toits, positions des mâts.
-- Les **couleurs des sièges** sont fausses sur les quatre tribunes (« SION » manquant, gris au mauvais endroit).
+- Les **sièges** sont faux sur les quatre tribunes (« SION » manquant ; béton sans sièges au Nord et au bout est du Sud).
 - Mâts : environ **38 m** au lieu de 35, avec une **couronne** au lieu d'un panneau. Cylindre trop bas.
 - Manquent : abris de joueurs, écran, projecteurs de toit, portails jaunes, panneaux, bandes de pelouse.
 - **Places par tribune : introuvables.** Capacité totale : environ 14 000, sources en désaccord.
+
+---
+
+## 9. Complément (même jour, deuxième passe)
+
+### Plan officiel des secteurs
+Image du club : <https://www.fcsion.ch/media/image/0/fcsion-site-billetterie2-2.png> (page [billetterie](https://www.fcsion.ch/fr/informations-billetterie/)). Regardée, non enregistrée dans le projet. Image du club : pas libre, à ne pas utiliser comme texture.
+
+| Bloc | Tribune (script) | Découpage |
+|---|---|---|
+| A — Tribune Ouest | SO | 3 niveaux : bas A1, A2, A8, A9 ; milieu A3 à A7 ; haut A10 à A14 |
+| B — Tribune Nord | NO | un seul bloc |
+| C — Tribune Est | NE | **7 blocs** C1 à C7 (du nord au sud), les deux bouts plus étroits |
+| D — Tribune Sud | SE | D1, D2, D3 derrière, D4 devant ; une **zone noire** au bout est, côté haut |
+
+Pour le modèle : sur la tribune Est, 7 blocs de sièges séparés par 6 escaliers (sous 12 voûtes).
+Un ancien plan sur [Football Tripper](https://footballtripper.com/wp-content/uploads/plan-du-stade-tourbillon.jpg) marque B, D4 et le bout est de D en **places debout** (zone visiteurs ; D4 = 37,5 % selon la page, à prendre avec prudence).
+Nombre de places par bloc : toujours introuvable.
+
+### Vu sur les photos de juillet 2025 (Wikimedia Commons)
+
+| Fichier | Auteur | Licence | Montre |
+|---|---|---|---|
+| Belgium vs Italy at the Stade de Tourbillon.jpg | ILoveSport2006 | CC0 | panorama : tribune Est entière (rouge, lettres claires, 12 voûtes), deux tribunes de bout, mâts |
+| BEL ITA.png | LHC88 | CC BY 4.0 | tribune Sud : sièges rouges et partie est en béton |
+| Gray skies and Norwegian goal.png | LHC88 | CC BY 4.0 | tribune Nord (bas en béton), tribune principale entière, mât |
+| Finnish fans.png | LHC88 | CC BY 4.0 | tribune Sud de face : voûtes, dessous sombre, lampadaires derrière |
+| Minute's silence at Tourbillon.png | LHC88 | CC BY 4.0 | tribune principale : porte-à-faux plat, sièges gris-vert en bas, rouges en haut, abris rouges, mât tubulaire |
+
+Aucune n'a été ajoutée au projet. Attention : bâches, panneaux et couleurs violettes de l'Euro sont **provisoires** ; ne pas les modéliser. Les sièges en plus pour l'Euro peuvent aussi l'être.
+
+### Autres détails
+- Mâts : **tube** rond gris (pas un treillis), couronne en haut.
+- Derrière l'angle nord-ouest : un immeuble jaune pâle d'environ 7 étages, bien visible depuis la tribune Est (à vérifier dans la ville).
+- Parking les jours de match (publié par le [club](https://www.fcsion.ch/fr/news/fc-sion--bsc-yb--les-infos-pratiques-4833)) : parking de l'hôpital, puis la passerelle.
+- Avenir : la rénovation est abandonnée (coût estimé 100 millions) ; un nouveau stade d'environ 15 000 places est visé pour juin 2030 ([Blick, 27.06.2025](https://www.blick.ch/fr/suisse/romande/sion-le-stade-de-tourbillon-sera-remplace-par-un-nouvel-ecrin/p3kpqjq)). Le stade actuel reste en service d'ici là.
+- Capacité : une source de plus donne 16 263 (Football Tripper). La valeur retenue reste environ 14 000.
+- Panoramax : aucune photo utile du stade.
