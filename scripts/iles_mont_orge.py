@@ -616,7 +616,7 @@ def oter_faces(nom_col, prefixe, dans):
 
     total, c = 0, bpy.data.collections.get(nom_col)
     for o in (c.all_objects if c else []):
-        if o.type != "MESH" or not o.name.startswith(prefixe):
+        if o.type != "MESH" or not o.name.startswith(prefixe) or o.data.users > 1:
             continue
         mw = o.matrix_world
         vises = [p.index for p in o.data.polygons if dans(*(mw @ p.center)[:2])]
@@ -651,6 +651,12 @@ def doublons(m):
     if mur:
         ligne = [local(g["lat"], g["lon"]) for g in mur["geometry"]]
         n["mur OSM du château (31)"] = oter_faces("31_MURS_OSM", "OSM_murs", lambda x, y: distance(x, y, ligne) < 1.0)
+    # volumes officiels et fenêtres génériques plaqués sur les ruines (aucun bâtiment OSM à moins de 8 m)
+    cour = [tuple(q) for q in m["mont_orge"]["cour"]]
+    murs = [[(q[0], q[1]) for q in v] for v in m["mont_orge"]["murs"].values()]
+    pres = lambda x, y: -2075 < x < -1995 and -120 < y < -55 and (dedans(x, y, cour) or any(distance(x, y, l) < 3.0 for l in murs))  # noqa: E731
+    for col in ("03_BATIMENTS_OFFICIELS_3D", "18_FACADES", "54_MENUISERIES"):
+        n[f"volumes et fenêtres sur les ruines ({col[:2]})"] = oter_faces(col, "", pres)
     for k, v in n.items():
         print("RAPPORT doublon retiré :", k, v, "faces", "" if v else "ATTENTION : rien trouvé, à regarder", flush=True)
     # signalés, pas retirés

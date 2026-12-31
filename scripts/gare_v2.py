@@ -398,6 +398,12 @@ def acces_sud():
     L, r, e1, p, e2, ep = Lot(), SUD["rampe"], SUD["escalier_1"], SUD["palier"], SUD["escalier_2"], SUD["murs"]["epaisseur"]
     pose = 0.12  # au-dessus du terrain à 1 m de la maquette
     n0, n1 = r["n0"], r["n1"]
+    # côté sud, des points relevés tombent dans la fosse de l'escalier : on garde l'enveloppe haute du profil (ESTIMÉ)
+    haut_sud = []
+    for q in SUD["terrain_sud"]:
+        while len(haut_sud) > 1 and (haut_sud[-1][0] - haut_sud[-2][0]) * (q[1] - haut_sud[-2][1]) - (haut_sud[-1][1] - haut_sud[-2][1]) * (q[0] - haut_sud[-2][0]) >= 0:
+            haut_sud.pop()
+        haut_sud.append(q)
 
     def zf(s):
         if s < r["s_bas"]:
@@ -421,13 +427,21 @@ def acces_sud():
         L.solide("beton", [(*q, bas) for q in c], [(*q, haut(q[0])) for q in c], "bordure")
 
     nord = lambda s: max(interp(s, SUD["terrain_nord"]) + 0.12, zf(s) + 0.25)  # noqa: E731
-    sud = lambda s: max(interp(s, SUD["terrain_sud"]) + 0.12, zf(s) + 0.25)  # noqa: E731
+    sud = lambda s: max(interp(s, haut_sud) + 0.12, zf(s) + 0.25)  # noqa: E731
     sn = pas_s(r["s_haut"], p["s1"] + ep, 4.0)
     for a, b in zip(sn, sn[1:]):
         mur(a, b, n0 - ep, n0, nord, 486.2)
     sm = pas_s(r["s_haut"], p["s0"], 4.0)
     for a, b in zip(sm, sm[1:]):
         mur(a, b, n1, n1 + ep, sud, 486.2)
+    # « percer » creuse la maille de 1 m jusqu'à 1,2 m dehors : une bande au niveau mesuré referme ce creux le long des murs
+    for prof, na, nb, ligne in (("terrain_nord", n0 - ep - 1.6, n0 - ep, sn), ("terrain_sud", n1 + ep, n1 + ep + 1.6, sm)):
+        for a, b in zip(ligne, ligne[1:]):
+            z = [interp(q, haut_sud if prof == "terrain_sud" else SUD[prof]) for q in (a, b)]
+            da, db = (0.10, -0.03) if prof == "terrain_nord" else (-0.03, 0.10)  # le bord extérieur plonge sous le terrain
+            L.face("enrobe", dessus([(a, na, z[0] - da), (b, na, z[1] - da), (b, nb, z[1] - db), (a, nb, z[0] - db)]))
+            dehors, sens, d = (na, -1, da) if prof == "terrain_nord" else (nb, 1, db)  # jupe : ferme le vide sous le bord extérieur
+            L.face("beton", [(a, dehors, z[0] - d - 1.5), (b, dehors, z[1] - d - 1.5), (b, dehors, z[1] - d), (a, dehors, z[0] - d)][::sens], (0, sens, 0))
     zt = e2["z_haut"] + 0.15
     mur(p["s1"], p["s1"] + ep, n0, e2["n_haut"], lambda s: zt, 488.2)
     mur(e2["s0"] - ep, e2["s0"], n1, e2["n_haut"], lambda s: zt - 0.4, 488.2)

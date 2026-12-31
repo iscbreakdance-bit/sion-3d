@@ -708,7 +708,9 @@ def retirer_doublons(D, sol):
     for o in seuls:
         del objets[o.name]
     bpy.data.batch_remove(seuls)
-    objets = [o for o in objets.values() if o.name.startswith("Lampadaire") or any(c.name.startswith("23_") for c in o.users_collection)]
+    # users_collection relit toute la scène (211 000 objets) à chaque appel : on prend les noms une seule fois
+    majorie = {o.name for o in bpy.data.collections["23_MAJORIE_PLANTA_CASINO"].objects} if "23_MAJORIE_PLANTA_CASINO" in bpy.data.collections else set()
+    objets = [o for o in objets.values() if o.name.startswith("Lampadaire") or o.name in majorie]
 
     def reperer(blocs):
         mats.extend((x, y) for x, y, l, h, _, _ in blocs if 3.5 < h < 6 and l < 0.7 and (dedans(x, y, zone) or pres(x, y, lampes, 6)))
@@ -720,7 +722,11 @@ def retirer_doublons(D, sol):
     for f in (reperer, oter_mats):
         for o in objets:
             vider_blocs(o, f)
-    print("RAPPORT doublons : candélabres au jugé retirés", len(mats) + isoles, flush=True)
+    pieds = []  # un candélabre fait de plusieurs blocs ne compte qu'une fois
+    for q in mats:
+        if all(math.dist(q, r) > 1.0 for r in pieds):
+            pieds.append(q)
+    print("RAPPORT doublons : candélabres au jugé retirés", len(pieds) + isoles, "dont isolés", isoles, "blocs de mât", len(mats), flush=True)
 
     # bancs et bacs posés « au jugé » sur un cercle de 24 m (26, lieux_vieille_ville.py) et bancs OSM (33) déjà relevés ici
     def cercle(x, y):

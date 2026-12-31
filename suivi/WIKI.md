@@ -26,6 +26,31 @@ Carnet à emporter : `carte/CARNET_RELEVE.pdf` (27 quartiers, une page chacun ; 
 Bilan « ce qu'on a / ce qui manque » : `carte/AI_IL_MANQUE.md`.
 
 **31.12, 16 h 50 : la modélisation reprend**, point par point : `PLAN_MODELISATION.md`. La collecte continue à côté.
+Essai du sol RÉUSSI (tuile 2591-1118, pic 10 045 Mo, 2 vues) : piste, champs et parkings nets. Les anciens rubans de routes posés dessus font des taches sur l'autoroute : à masquer ou retirer avec le nouveau sol. Rien enregistré.
+
+Sol : 33 tuiles aériennes à 0,5 m faites (`03_GEODATA/Orthophotos_actuelles/tuiles_05m`, 52 Mo, © swisstopo) et script `sol_05m.py` écrit pour les poser (essai d'abord sur la tuile 2591-1118, Alaïa Bay). Jamais lancé dans Blender.
+
+État après correction : Mont d'Orge propre (295 faces de volumes officiels retirées, plus de volumes roses). Planta : 32 candélabres retirés (les 62 étaient des blocs de mât). Gare, accès sud : un peu mieux mais toujours irrégulier au bord sud. Rien enregistré ; pas de nouvelle série sans la réponse de l'auteur (superviseur).
+
+Ensuite : l'auteur a dit « Continue » (rien sur l'enregistrement). Corrigé hors Blender, à essayer avec un feu : ruines de Mont d'Orge (volumes et fenêtres génériques retirés autour des murs ; aucun bâtiment OSM à moins de 8 m), accès sud de la gare (profil sud en enveloppe haute, ESTIMÉ, et jupe sous le bord), comptage des candélabres de la Planta.
+
+État à 19 h 15 : tous les essais prévus sont faits, rien enregistré. Alaïa Bay (bassin, jetée, passerelle, mâts) et Mont d'Orge réussis (code 0, pic 11 590 Mo) ; à Mont d'Orge, des volumes roses restent collés aux murs (bâtiments déjà dans la maquette, à vérifier). Murs du Grand-Pont : 0 mur encore fautif sur 830 bâtiments (avant : 7568 murs dans 364 bâtiments), n° 42 réparé, 24 devantures posées (pic 12 305 Mo). Des bâtiments amincis sont dans l'emprise de la gare : à contrôler en image avant d'enregistrer. En attente de la décision de l'auteur, aucune nouvelle série.
+
+État à 19 h : essai de la Planta RÉUSSI (code 0, pic 13 359 Mo, 3 images) : pelouses, arbres mesurés, couverts à pyramides de verre, place de jeux, candélabres. À vérifier avant d'enregistrer : 62 pieds de candélabres posés au jugé retirés (le compte inclut peut-être des morceaux séparés) ; dallage rose en marches d'escalier sur ses bords (57_PLANTA). Gare, vue sud (pic 13 297 Mo) : sol refermé au nord ; côté sud le muret et le sol restent ondulés et ouverts dessous (le profil relevé descend dans la fosse), à corriger. Rien enregistré.
+
+PAUSE LEVÉE (relayé par superviseur), session passée sur Sonnet. Relancés : Planta puis gare vue sud, sans rien enregistrer. Rappel de 20 min remis. Toujours à faire : Alaïa Bay et Mont d'Orge, murs du Grand-Pont (nouveau feu).
+
+PAUSE à 18 h 55 (demandée par l'auteur, transmise par superviseur). Aucun Blender en cours, rien enregistré, rappel de 20 min arrêté.
+À la reprise, avec un feu de superviseur pour chaque essai :
+1. `iles_mont_orge.py` vues IB_ensemble,IB_passerelle,MO_ensemble : jamais lancé, il attendait son créneau.
+2. `planta_v2.py` (3 vues) : lenteur corrigée, à relancer ; lire les nombres « RAPPORT doublons ».
+3. `gare_v2.py` vue GA_sud, option percer : revoir le sol le long de l'accès sud.
+4. `controle_grand_pont.py` epaisseur devantures, vues DV_n6,DV_delice : murs à 1 cm, jamais essayés.
+5. Réponse de l'auteur attendue : enregistrer le stade et les 90 objets de rue (copie vérifiée d'abord) ; supprimer ou non `scanvan.zip` (17,5 Go).
+6. Relancer le rappel de 20 min ; 148 photos restantes à reprendre plus lentement ; prochain commit à 21 h 40.
+
+État à 18 h 50 : essai de la gare RÉUSSI (code 0, pic 13 222 Mo, 3 images, rien enregistré) ; bande de sol ajoutée ensuite le long des murs de l'accès sud, où le terrain était creusé trop large (à revoir en image). Haut du mur sud de l'accès ondulé : il suit le relevé, à contrôler sur photo. Essai de la Planta arrêté au bout de 6 min : une ligne relisait toute la scène à chaque lampadaire ; corrigée, à relancer avec un nouveau feu. Alaïa Bay et Mont d'Orge, puis murs du Grand-Pont : essais en cours. Photos libres : 513 téléchargées sur 661 ; Wikimedia a répondu « trop de demandes », le script s'est arrêté seul, 148 restent (liste dans ECHECS.csv), à reprendre plus tard et plus lentement.
+
 État à 18 h 40 : trois nouveaux scripts écrits et contrôlés par un second agent, jamais lancés dans Blender : `gare_v2.py` (quai central à sa vraie longueur, marquises, trémies, horloges), `planta_v2.py` (pelouses, arbres mesurés, couverts, candélabres), `iles_mont_orge.py` (Alaïa Bay, ruines de Mont d'Orge). Feu demandé à superviseur pour les essayer sans rien enregistrer, ainsi que la nouvelle version des murs du Grand-Pont.
 
 État à 18 h 30 : essai du stade RÉUSSI (code 0, pic 12 377 Mo, 3 images, rien enregistré) : lettres SION lisibles, sièges aux couleurs des photos, pelouse plate (490,05 m), toits et panneaux solaires en place. Manquent : 3e niveau de sièges de la tribune principale, portails jaunes, clôtures, « le NORD », façade arrière. Accord de l'auteur demandé pour enregistrer le stade et les 90 objets de rue.
@@ -139,3 +164,4 @@ Pages publiques lisibles sans compte ; pas de collecte automatique, pas de captu
 - commit 2026-12-31 12:50
 - commit 2026-12-31 15:50
 - commit 2026-12-31 18:40
+- commit 2026-12-31 21:45
