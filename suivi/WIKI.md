@@ -13,6 +13,12 @@ Fait : catalogue d'assets, 116 fiches dont 60 à photographier (`catalogue_asset
 
 Images libres (31.12) : 293 dans `01_REFERENCES/images_libres_2026-12-31` (83 utiles, surtout alentours) ; lot A de 280 en cours dans `photos_libres_lotA_2026-12-31`. La carte changera quand le lot A sera arrivé et trié. Fiches : `quartiers/INDEX.md`.
 
+Point par quartier : `carte/ETAT_PAR_QUARTIER.md`. Les Îles : `quartiers/ILES_REFERENCES.md`. Les photos arrivées pour St-Guérin (une borne kilométrique) et Uvrier (gare de St-Léonard) ne changent pas la carte.
+
+ScanVan (EPFL, HES-SO Valais, CC BY 4.0) : `01_REFERENCES/scanvan_sion_2020/`, 699 photos à 360° de février 2020 sur 905 m (Mathieu-Schiner, Ritz, rue de la Tour, rue de Savièse, avenue de la Gare), dominante bleue : formes oui, couleurs non. Trait bleu sur la carte.
+
+Résultats de l'après-midi : 90 vues tirées du 360° (`01_REFERENCES/scanvan_vues_2026-12-31`, `catalogue_assets/SCANVAN_ASSETS`), `veille/SOURCES_QUARTIERS_ROUGES` (aucune source libre de vues de rue récentes) et `veille/BATIMENTS_QUARTIERS_ROUGES`.
+
 Plan quartier par quartier : images libres listées, accord de l'auteur, téléchargement, fiche du quartier, mise à jour de la carte ; ce qui reste vide va sur la liste du relevé.
 
 En cours : , liste des images libres à télécharger (accord nécessaire), alentours, montagnes, golf et chantiers, vidéos de drone.
@@ -92,3 +98,5 @@ Pages publiques lisibles sans compte ; pas de collecte automatique, pas de captu
 
 ## Commits (toutes les 3 heures)
 - commit 2026-12-31 09:45
+- commit 2026-12-31 12:50
+- commit 2026-12-31 15:50

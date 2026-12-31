@@ -13,3 +13,11 @@ Regard rapide sur les premières vignettes, en lecture seule, avec le compte de 
 
 ## Quartiers en rouge
 Ces six pages n'ont rien montré d'identifiable pour Uvrier, Sitterie, Platta, La Muraz ou Vissigen (premières vignettes seulement). Le relevé sur place reste nécessaire.
+
+## Deuxième passage (14 h 40)
+| Recherche | Ce qu'on y voit |
+|---|---|
+| #uvrier | vignes, immeubles récents, commerces (restaurant, brocante), un Denner |
+| #vissigen | pont éclairé en bleu (lieu à confirmer), projet au bord du Rhône mis à l'enquête, fête des étudiants |
+| #chateauneufconthey | hors sujet (Châteauneuf en France) |
+| #alaiabay | bassin à vagues, voir `../quartiers/ILES_REFERENCES.md` |

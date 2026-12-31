@@ -84,6 +84,14 @@ for f in json.loads((P / "03_GEODATA/Routes_fusion/reseau_routes.geojson").read_
     proche = (pts[i][0] - mx) ** 2 + (pts[i][1] - my) ** 2 < 450 ** 2
     d.line([px(a, b) for a, b in c], fill=COULEUR[ZONES[i][3]] if proche else (200, 196, 188), width=3 if proche else 1)
 
+# boucle photographiée à 360° par le projet ScanVan (EPFL, HES-SO Valais, CC BY 4.0), février 2020
+traces = list((P / "01_REFERENCES/scanvan_sion_2020/contenu").glob("*/geodesy/*.csv"))
+if traces:
+    import csv
+    boucle = [px(float(r["X"]) - 2594000, float(r["Y"]) - 1120000) for r in csv.DictReader(traces[0].open())]
+    d.line(boucle, fill=(20, 90, 220), width=9)
+    d.text((24, 96), "Bleu : boucle 360° ScanVan, 2020 (EPFL, CC BY 4.0)", font=police(24), fill=(20, 90, 220))
+
 ordre = sorted(range(len(ZONES)), key=lambda i: (ZONES[i][3], -pts[i][1]))
 for num, i in enumerate(ordre, 1):
     cx, cy = px(*pts[i])
