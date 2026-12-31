@@ -19,9 +19,47 @@ ScanVan (EPFL, HES-SO Valais, CC BY 4.0) : `01_REFERENCES/scanvan_sion_2020/`, 6
 
 Résultats de l'après-midi : 90 vues tirées du 360° (`01_REFERENCES/scanvan_vues_2026-12-31`, `catalogue_assets/SCANVAN_ASSETS`), `veille/SOURCES_QUARTIERS_ROUGES` (aucune source libre de vues de rue récentes) et `veille/BATIMENTS_QUARTIERS_ROUGES`.
 
+16 h 30 : 31 vues aériennes nettes (SWISSIMAGE 2023, © swisstopo) liées dans les fiches `quartiers/`, fiche Aproz créée ; 33 tuiles sur le Mac.
+
+Carnet à emporter : `carte/CARNET_RELEVE.pdf` (27 quartiers, une page chacun ; script `06_SCRIPTS/carnet_releve.py`).
+
+Bilan « ce qu'on a / ce qui manque » : `carte/AI_IL_MANQUE.md`.
+
+**31.12, 16 h 50 : la modélisation reprend**, point par point : `PLAN_MODELISATION.md`. La collecte continue à côté.
+État à 18 h 40 : trois nouveaux scripts écrits et contrôlés par un second agent, jamais lancés dans Blender : `gare_v2.py` (quai central à sa vraie longueur, marquises, trémies, horloges), `planta_v2.py` (pelouses, arbres mesurés, couverts, candélabres), `iles_mont_orge.py` (Alaïa Bay, ruines de Mont d'Orge). Feu demandé à superviseur pour les essayer sans rien enregistrer, ainsi que la nouvelle version des murs du Grand-Pont.
+
+État à 18 h 30 : essai du stade RÉUSSI (code 0, pic 12 377 Mo, 3 images, rien enregistré) : lettres SION lisibles, sièges aux couleurs des photos, pelouse plate (490,05 m), toits et panneaux solaires en place. Manquent : 3e niveau de sièges de la tribune principale, portails jaunes, clôtures, « le NORD », façade arrière. Accord de l'auteur demandé pour enregistrer le stade et les 90 objets de rue.
+
+État à 18 h 28 : essai des rues RÉUSSI (code 0, pic 12 749 Mo, 3 images, rien enregistré). Cause de la coupure à 17,4 Go confirmée : deux calques complets étaient rendus en plus du calque allégé. Vu sur les images : feux, mâts à crosse, lanternes et globes bien posés. À corriger, défauts plus anciens du sol : chaussée absente au carrefour du Ritz (terrain nu), marquages en taches et lampadaire à globes au bord ou sur la chaussée rue de Savièse (position mesurée : c'est le ruban de route qui est à vérifier), abri de bus sur un seul poteau. Stade : essai en cours.
+
+État à 18 h 20 : trois relectures reçues, corrections faites. (1) Allègement des essais : le calque rendu n'était sans doute pas celui qu'on allégeait (cause probable de la coupure à 17,4 Go), corrigé dans `details_villages.py`. (2) Stade : caméra qui visait le ciel, cylindre 21 m ramené à 15,9 m mesurés, bosse de terrain dans la pelouse aplanie. (3) Rues : anciens lampadaires mieux reconnus, mâts sans crosse à la bonne hauteur. (4) Murs : épaisseur 0,01 m, réglage des angles, refus d'enregistrer si un mur déborde encore ; stores en double aux n° 6 et 14 retirés. Essais rues puis stade lancés avec le feu de superviseur, rien enregistré. Consigne superviseur : trois agents au plus après les neuf en cours.
+
+État à 18 h 10 : nettoyage des bouts de volets du n° 42 ajouté à `essai_devantures_gp.py` (pas encore essayé dans Blender). Photos : reprise lente des images approuvées manquantes (223 à la dernière passe), 15 s entre deux demandes, arrêt après 2 refus. Pas de commit dû avant 18 h 50.
+
+État à 18 h 07 : n° 42 RÉPARÉ EN ESSAI (vu sur image : fenêtres, volets, vitrine et porte visibles) avec les murs amincis à 0,03 m sur 364 bâtiments ; il reste 113 murs qui débordent dans 48 bâtiments, et des bouts de volets coupés au-dessus des vitrines du n° 42. Rien enregistré : accord de l'auteur demandé pour enregistrer murs et devantures. Essais allégés des rues et du stade : accord de l'auteur demandé.
+
+État à 18 h 03 : recompte de la ville avec la mesure corrigée : 7568 murs sur 317 227 débordent vers l'extérieur, dans 364 bâtiments sur 830. Retourner ces murs en laisse 3669 : abandonné. Nouvelle correction écrite, pas encore essayée : épaisseur ramenée de 0,40 à 0,03 m sur ces bâtiments seulement (réversible, maillage intact). Rien enregistré.
+
+État à 18 h 00 (suite) : cause du n° 42 PROUVÉE sur la géométrie extraite : mur orienté à l'envers, donc épaisseur de 0,40 m vers la rue (mur dessiné à x = -20,29, rendu à -20,69 en y = 397) ; les fenêtres existent derrière (7 colonnes, 3 étages). La mesure de 18 h 00 le manquait car elle jugeait ce mur du mauvais côté (bâtiment ouvert à l'arrière) : ses chiffres pour la ville (3872 murs) sont donc à refaire. Mesure corrigée, testée hors Blender sur cette façade : elle repère le mur du n° 42. Correction pas encore essayée dans Blender. Rien enregistré.
+
+État à 18 h 00 : CORRECTION : l'épaisseur du mur n'explique PAS la façade nue du n° 42 (mesure mur par mur : aucun mur fautif à moins de 30 m). Cause toujours inconnue ; extraction de la géométrie écrite (`extrait_n42.py`), feu demandé. Défaut réel mais séparé : 3872 murs sur 246 983 débordent vers l'extérieur, dans 301 bâtiments sur 830 ; la correction essayée en laisse 1575, donc pas prête. Rien enregistré.
+
+État à 17 h 57 : terrasse et devanture du n° 13 (Croix Fédérale) vues et bonnes. N° 42 toujours nu : la première correction des murs comparait les boîtes des bâtiments et ne voyait pas ce mur (21 bâtiments trouvés sur 830, 10 corrigés en essai). Nouvelle version mur par mur écrite, pas encore essayée. Rien enregistré.
+
+État à 17 h 55 : essai des rues arrêté par le garde mémoire (17,4 Go) avant la première image ; stade non lancé ; plus de relance de ces deux scripts sans l'accord de l'auteur. Version allégée écrite (zone de 120 m, objets non rendus retirés de la mémoire, enregistrement bloqué dans ce mode), pas encore essayée. Relevé EPFL / HES-SO : son altitude penche (de -1,8 à +6,3 m le long du parcours, comparée à swissALTI3D) ; les objets prennent donc leur position en plan du relevé et leur hauteur du sol de la maquette. En file avec feu superviseur : `epaisseur_sens.py`, puis 2 vues du Grand-Pont. Rien enregistré.
+
+État à 17 h 50 : cause supposée du n° 42 (écartée à 18 h 00) : l'épaisseur de mur (0,40 m) part vers la rue et recouvre fenêtres et devanture (mur dessiné à x = -19,9, rendu à -20,3). Correction écrite pour toute la ville (`06_SCRIPTS/epaisseur_sens.py`), pas encore essayée, feu demandé. Correction du masquage lent confirmée : 42 001 objets masqués, le contrôle complet du n° 42 a pris moins de 3 min. Essai des rues en cours, stade ensuite. Rien enregistré.
+
+État à 17 h 47 : premier essai des rues arrêté par moi après 14 min sans image (erreur dans ma correction de `details_villages.py`, corrigée, pas encore essayée). 29 objets bas ajoutés depuis le relevé EPFL / HES-SO (13 bornes, 8 arceaux à vélos, 7 conteneurs, 1 banc de pierre), soit 85 objets ; positions mesurées, formes et diamètres estimés d'après les photos. Fenêtres du n° 42 : pas enfoncées de plus de 2 cm dans le mur, cause encore à trouver (`diag_vue_n42.py`). File : n° 42, puis rues, puis stade ; dernière relance du jour pour rues et stade sans avis de l'auteur. Images : 301 en local, 223 refusées par Wikimedia (trop de demandes), à reprendre plus lentement. Rien enregistré.
+
+
+État à 17 h 25 : 56 objets de rue réels mesurés dans le relevé EPFL / HES-SO (avenue Ritz, Mathieu-Schiner, la Tour, Savièse), script `06_SCRIPTS/rues_scanvan.py` prêt, essai en attente de créneau ; il retire les lampadaires posés au jugé sur ce parcours. Rien enregistré.
+
+État à 17 h 10 : devantures du Grand-Pont corrigées à la Grenette, façade du n° 42 à réparer avant l'enregistrement ; nouveau stade écrit (`06_SCRIPTS/stade_v2.py`), essai en attente de créneau. Éléments à photographier : 20 sur 60 (`catalogue_assets/RAPPROCHEMENT_60_2026-12-31.csv`).
+
 Plan quartier par quartier : images libres listées, accord de l'auteur, téléchargement, fiche du quartier, mise à jour de la carte ; ce qui reste vide va sur la liste du relevé.
 
-En cours : , liste des images libres à télécharger (accord nécessaire), alentours, montagnes, golf et chantiers, vidéos de drone.
+En cours : liste des images libres à télécharger (accord nécessaire), alentours, montagnes, golf et chantiers, vidéos de drone.
 
 ## Carte par quartier
 ![Carte](../images/carte_zones.jpg)
@@ -100,3 +138,4 @@ Pages publiques lisibles sans compte ; pas de collecte automatique, pas de captu
 - commit 2026-12-31 09:45
 - commit 2026-12-31 12:50
 - commit 2026-12-31 15:50
+- commit 2026-12-31 18:40

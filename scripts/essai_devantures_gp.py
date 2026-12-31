@@ -30,15 +30,15 @@ C = {"rouge": (0.42, 0.008, 0.012), "bleu": (0.006, 0.05, 0.36), "vert": (0.015,
 NUMEROS = {"2": (-2.6, 200.6, 1), "4": (7.4, 216.1, 1), "6": (-5.3, 236.5, 1), "14": (-16.0, 294.9, 1),
            "13": (-48.4, 293.6, -1), "20": (-18.4, 313.0, 1), "22": (-15.0, 324.5, 1), "42": (-15.7, 402.9, 1)}
 
-# store, terrasse : relevés photo par photo
+# store, terrasse : relevés photo par photo (les stores des n° 6 et 14 sont déjà dans 55_REZ_GRAND_PONT)
 BOUTIQUES = {
     "2": {"store": ("vert", "blanc"), "larg": 6.0, "texte": "PHARMACIE DE QUAY  HOMÉOPATHIE"},
     "4": {"parasols": ["creme", "blanc"], "chaises": ["bois_vert", "metal"], "tables": 4, "larg": 11.0},
-    "6": {"store": ("rouge",), "larg": 8.0, "parasols": ["blanc", "blanc", "blanc"],
+    "6": {"larg": 8.0, "parasols": ["blanc", "blanc", "blanc"],
           "chaises": ["rouge", "bois_vert", "bois", "jaune"], "tables": 9, "ardoise": True},
     "13": {"parasols": ["grege", "grege", "grege"], "larg": 9.0,  # tables déjà posées par une autre étape
            "texte": "Brasserie  Croix Fédérale"},
-    "14": {"store": ("bleu",), "larg": 12.0, "parasols": ["creme", "creme", "creme"], "chaises": ["bois"], "tables": 5},
+    "14": {"larg": 12.0, "parasols": ["creme", "creme", "creme"], "chaises": ["bois"], "tables": 5},
     "20": {"store": ("gris",), "larg": 4.5, "texte": "JOHN TAYLOR"},
     "22": {"parasols": ["creme", "rose", "rose", "jaune"], "chaises": ["rouge", "bois_vert", "metal", "orange"],
            "tables": 9, "larg": 14.0, "plantes": True},
@@ -94,6 +94,17 @@ def texte(col, corps, pos, n, taille, cle):
     col.objects.link(o)
 
 
+def _bvh(objets):
+    sommets, faces = [], []
+    for o in objets:
+        if o.type != "MESH":
+            continue
+        base, mw = len(sommets), o.matrix_world
+        sommets.extend(mw @ v.co for v in o.data.vertices)
+        faces.extend([base + i for i in p.vertices] for p in o.data.polygons)
+    return BVHTree.FromPolygons(sommets, faces)
+
+
 def _axe(y):
     for (x0, y0), (x1, y1) in zip(AXE, AXE[1:]):
         if y0 <= y <= y1:
@@ -126,21 +137,44 @@ def _retirer_generiques(centres):
     print("RAPPORT stores/enseignes génériques retirés (faces)", total, flush=True)
 
 
+def _retirer_volets_42():
+    """N° 42 : volets et fenêtre générés au hasard qui restent coupés derrière la vitrine et le store (rez, z < 525,5)."""
+    o = bpy.data.objects["Facades_fenetres_secteur"]
+    mw, bm = o.matrix_world, bmesh.new()
+    bm.from_mesh(o.data)
+    vieux = [f for f in bm.faces if (c := mw @ f.calc_center_median()).x < -17 and -24 < c.x and 392.9 < c.y < 408.5 and c.z < 525.5]
+    print("RAPPORT n° 42, restes de volets et fenêtre au rez retirés (faces)", len(vieux), flush=True)
+    bmesh.ops.delete(bm, geom=vieux, context="FACES")
+    bm.to_mesh(o.data)
+    bm.free()
+
+
 def appliquer():
-    sommets, faces = [], []
-    for o in [o for nom in ("03_BATIMENTS_OFFICIELS_3D", "44_BATIMENTS_OSM_MANQUANTS")
-              for o in bpy.data.collections[nom].objects if o.type == "MESH"]:
-        base, mw = len(sommets), o.matrix_world
-        sommets.extend(mw @ v.co for v in o.data.vertices)
-        faces.extend([base + i for i in p.vertices] for p in o.data.polygons)
-    bat = BVHTree.FromPolygons(sommets, faces)
-    del sommets, faces
+    _retirer_volets_42()
+    bat = _bvh([o for nom in ("03_BATIMENTS_OFFICIELS_3D", "44_BATIMENTS_OSM_MANQUANTS")
+                for o in bpy.data.collections[nom].objects])
+    halle = _bvh(bpy.data.collections["50_GRENETTE"].all_objects)  # colonnes et sol surélevé
+    sols = (halle, _bvh([bpy.data.objects["CHEMINS_paves"]]))
     pav = [v.co for v in bpy.data.objects["CHEMINS_paves"].data.vertices]
     pav = [p.copy() for p in pav if -60 < p.x < 15 and 180 < p.y < 450]
 
     def sol(q):
         return min(pav, key=lambda v: (v.x - q.x) ** 2 + (v.y - q.y) ** 2).z
 
+    def poser_sol(c):
+        """Pose le point sur le sol réel (pavé ou dalle de la Grenette)."""
+        touches = [t.ray_cast(c + Z * 1.4, -Z, 3.0)[0] for t in sols]
+        haut = [t.z for t in touches if t is not None]
+        return Vector((c.x, c.y, max(haut) if haut else sol(c)))
+
+    def libre(c, r):
+        """Vrai si aucune colonne de la Grenette à moins de r (mesuré au-dessus du sol)."""
+        return halle.find_nearest(c, r)[0] is None
+
+    deja = [o.matrix_world.translation.xy.copy() for o in bpy.data.collections["55_REZ_GRAND_PONT"].all_objects
+            if o.name.startswith("REZ_table")]
+    print("RAPPORT tables déjà posées", len(deja), flush=True)
+    ecartes = 0
     col = bpy.data.collections.new(NOM)
     bpy.context.scene.collection.children.link(col)
     s, rng, centres = Sacs(), random.Random(1844), []
@@ -187,6 +221,10 @@ def appliquer():
             rang, k = divmod(i, par_rang)
             libres.append(p(-larg / 2 + (k + 0.5) * larg / par_rang + rng.uniform(-0.15, 0.15), 1.3 + 1.5 * rang))
         for c in libres:
+            c = poser_sol(c)
+            if not libre(c + Z * 1.2, 1.0) or any((c.xy - t).length < 1.5 for t in deja):  # 1,5 m : estimé
+                ecartes += 1
+                continue
             s.cone("metal", c, 0.22, 0.04, 0.04)
             s.cone("metal", c, 0.03, 0.03, 0.72, 6)
             plateau = rng.choice(b["chaises"])
@@ -201,20 +239,26 @@ def appliquer():
                         s.boite("metal", m + u * (0.16 * i) + n * (0.17 * j), u, n, 0.035, 0.035, 0.42)
         for i, t in enumerate(b.get("parasols", ())):
             nbp = len(b["parasols"])
-            c = p(-larg / 2 + (i + 0.5) * larg / nbp, 2.2)
+            c = poser_sol(p(-larg / 2 + (i + 0.5) * larg / nbp, 2.2))
+            if not libre(c + Z * 2.35, min(1.55, larg / nbp / 2 + 0.2)):
+                ecartes += 1
+                continue
             s.cone("metal", c, 0.035, 0.035, 2.55, 6)
             s.cone(t, c + Z * 2.3, min(1.55, larg / nbp / 2 + 0.2), 0.05, 0.5, 8)
         if b.get("ardoise"):
-            c = p(larg / 2 + 0.5, 1.6)
+            c = poser_sol(p(larg / 2 + 0.5, 1.6))
             s.boite("bois", c, u, n, 0.62, 0.05, 1.05)
             s.boite("noir", c + n * 0.03 + Z * 0.12, u, n, 0.52, 0.02, 0.85)
         if b.get("plantes"):
             for i in range(9):
-                c = p(-larg / 2 + i * larg / 8, 0.45 + 2.9 * (i % 2))
+                c = poser_sol(p(-larg / 2 + i * larg / 8, 0.45 + 2.9 * (i % 2)))
+                if not libre(c + Z * 1.0, 0.45):
+                    ecartes += 1
+                    continue
                 s.cone("pot", c, 0.2, 0.27, 0.45)
-                for _ in range(16):
-                    s.boule("bambou", c + Vector((rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), rng.uniform(0.6, 1.5))),
-                            rng.uniform(0.08, 0.19))
+                for _ in range(30):
+                    s.boule("bambou", c + Vector((rng.uniform(-0.2, 0.2), rng.uniform(-0.2, 0.2), rng.uniform(0.5, 1.25))),
+                            rng.uniform(0.13, 0.22))
 
     # colonne d'affichage (sud de la rue) et bornes « ZONE » : vues sur les photos, position ESTIMÉE
     a, d = _axe(206)
@@ -240,6 +284,9 @@ def appliquer():
         s.boite("blanc", c - d * 0.078 + Z * 0.82, lat, d, 0.27, 0.004, 0.06)
         texte(col, "ZONE", c - d * 0.08 + Z * 1.85, -d, 0.13, "noir")
 
+    if len(centres) != len(BOUTIQUES):
+        raise RuntimeError("façade manquante")
+    print("RAPPORT éléments écartés (colonnes, tables existantes)", ecartes, flush=True)
     _retirer_generiques(centres)
     s.poser(col)
     print("RAPPORT devantures posées : objets", len(col.objects), flush=True)

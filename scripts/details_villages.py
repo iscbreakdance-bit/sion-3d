@@ -478,6 +478,10 @@ def alleger(cibles):
     from mathutils import Vector
 
     sc = bpy.context.scene
+    actif = bpy.context.view_layer
+    print("RAPPORT calques (nom, rendu)", [(v.name, v.use) for v in sc.view_layers], "actif", actif.name, flush=True)
+    for v in sc.view_layers:  # le calque rendu n'était pas celui qu'on allège : tout partait au rendu
+        v.use = v == actif
     garde = {NOM, "01_TERRAIN_PHOTO_ACTUEL", *BATIMENTS, "05_ROUTES_SWISSTLM3D", "36_ROUTES_FUSION", "14_CHEMINS_SECTEUR"}
     if any(abs(x) < 1500 and abs(y) < 1500 for (x, y), _ in cibles.values()):
         garde.add("13_TERRAIN_SECTEUR_1M")
@@ -489,6 +493,7 @@ def alleger(cibles):
         utile = False
         for enfant in lc.children:
             if enfant.collection.name in garde:
+                enfant.exclude = False  # le calque léger exclut le grand terrain
                 utile = True
             elif trier(enfant):
                 utile = True
@@ -498,9 +503,12 @@ def alleger(cibles):
         return utile
 
     trier(bpy.context.view_layer.layer_collection)
-    caches = 0
+    a_cacher = set()
     bpy.context.view_layer.update()  # sinon matrix_world des objets neufs (tombes) reste à l'origine
     neufs = {o.name for o in bpy.data.collections[NOM].objects}
+    presents = set(bpy.context.view_layer.objects.keys())
+    if not any(o.name in presents for o in bpy.data.collections["01_TERRAIN_PHOTO_ACTUEL"].all_objects):
+        raise RuntimeError("grand terrain absent du calque rendu")
     for o in bpy.context.view_layer.objects:
         if o.type in ("LIGHT", "CAMERA") or o.name in neufs:
             continue
@@ -508,10 +516,49 @@ def alleger(cibles):
         x0, x1 = min(q.x for q in bb), max(q.x for q in bb)
         y0, y1 = min(q.y for q in bb), max(q.y for q in bb)
         if not any(math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1)) < 4 * d for (x, y), d in cibles.values()):
-            o.hide_render = True
-            caches += 1
+            a_cacher.add(o.name)
+    # masquer d'un seul coup : un hide_render objet par objet resynchronise toute la scène à chaque fois (plus de 15 min le 31.12)
+    objets = bpy.data.objects
+    etat = [False] * len(objets)
+    objets.foreach_get("hide_render", etat)
+    noms = [o.name for o in objets]
+    etat = [e or n in a_cacher for e, n in zip(etat, noms)]
+    objets.foreach_set("hide_render", etat)
+    if a_cacher:
+        objets[next(iter(a_cacher))].hide_render = True  # une seule mise à jour pour tous
+    bpy.context.view_layer.update()
+    verif = [False] * len(objets)  # jamais objets[nom] en boucle : la recherche par nom relit toute la liste
+    objets.foreach_get("hide_render", verif)
+    caches = sum(1 for v, n in zip(verif, noms) if v and n in a_cacher)
+    print("RAPPORT objets dans le fichier", len(objets), "à masquer", len(a_cacher), "masqués", caches, flush=True)
     print("RAPPORT allègement : collections exclues", json.dumps(exclues, ensure_ascii=False),
           "; objets hors champ masqués", caches, flush=True)
+
+
+def vider():
+    """Essai seulement, après alleger() : supprime de la mémoire tout ce qui n'est pas rendu (le garde a coupé à 17,4 Go le 31.12).
+    Après cet appel, enregistrer() est interdit : la scène n'est plus complète."""
+    vus = set(bpy.context.view_layer.objects.keys())
+    ote = {o for o in bpy.data.objects if o.name not in vus or o.hide_render}
+    # garder ce qui sert encore : modèles des collections instanciées, objets lus par des nœuds, parents
+    utiles = set()
+    for o in bpy.data.objects:
+        if o not in ote:
+            if o.instance_collection:
+                utiles.update(o.instance_collection.all_objects)
+            while o.parent:
+                o = o.parent
+                utiles.add(o)
+    for o, usagers in bpy.data.user_map(subset=ote).items():
+        if any(isinstance(u, bpy.types.NodeTree) or (isinstance(u, bpy.types.Object) and u not in ote) for u in usagers):
+            utiles.add(o)
+    ote = list(ote - utiles)
+    n = len(ote)
+    bpy.data.batch_remove(ote)
+    bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+    bpy.context.scene["ESSAI_VIDE"] = True
+    gc.collect()
+    print("RAPPORT mémoire vidée : objets retirés", n, "restants", len(bpy.data.objects), flush=True)
 
 
 def vues(donnees, dossier, hauteurs):

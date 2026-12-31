@@ -7,7 +7,7 @@ LISTE = Path(sys.argv[1])  # copie figée de la liste approuvée
 OUT = P / "01_REFERENCES/images_libres_2026-12-31"
 UA = {"User-Agent": "Sion3D-references/1.0 (usage personnel)"}
 HOTES = ("api.panoramax.xyz", "panoramax.openstreetmap.fr", "panoramax.mapcomplete.org", "panoramax.ign.fr", "commons.wikimedia.org",
-         "upload.wikimedia.org", "www.flickr.com", "live.staticflickr.com")
+         "upload.wikimedia.org", "thumb.wikimedia.org", "www.flickr.com", "live.staticflickr.com")
 MAX = 60_000_000
 
 
@@ -38,7 +38,7 @@ def adresse(a):
         q = urllib.parse.urlencode({"action": "query", "titles": titre, "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 1920, "format": "json"})
         pages = json.loads(lire("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"]
         info = next(iter(pages.values()))["imageinfo"][0]
-        time.sleep(5.0)
+        time.sleep(15.0)
         return info.get("thumburl") or info["url"]
     q = urllib.parse.urlencode({"url": lien, "format": "json"})
     return json.loads(lire("https://www.flickr.com/services/oembed/?" + q))["url"]
@@ -72,7 +72,7 @@ with (OUT / "SOURCES.csv").open("w", newline="", encoding="utf-8") as fh:
                 if shutil.disk_usage(OUT).free < 30e9:
                     sys.exit("arrêt : moins de 30 Go libres")
                 hote = urllib.parse.urlparse(a["lien"]).netloc
-                if refus.get(hote, 0) >= 5:
+                if refus.get(hote, 0) >= 2:
                     raise ValueError("source arrêtée après des refus")
                 url = adresse(a)
                 u = urllib.parse.urlparse(url)
@@ -85,7 +85,7 @@ with (OUT / "SOURCES.csv").open("w", newline="", encoding="utf-8") as fh:
                 dossier.mkdir(exist_ok=True)
                 f = dossier / (base + ext)
                 f.write_bytes(data)
-                time.sleep(1.0)
+                time.sleep(15.0 if a["source"] == "Wikimedia Commons" else 1.0)
             total += f.stat().st_size
             w.writerow([f.relative_to(OUT), a["quartier"], a["lieu"], a["auteur"], a["licence"], a["date"], a["latitude"], a["longitude"], a["lien"]])
         except Exception as e:

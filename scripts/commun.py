@@ -90,6 +90,8 @@ def ilots(me):
 
 
 def enregistrer():
+    if any(s.get("ESSAI_VIDE") for s in bpy.data.scenes):
+        raise RuntimeError("scène d'essai allégée : enregistrement interdit")
     bpy.context.preferences.filepaths.save_version = 0  # jamais de .blend1
     bpy.ops.wm.save_mainfile(relative_remap=False)
 

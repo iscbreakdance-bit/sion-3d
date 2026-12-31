@@ -1,6 +1,6 @@
 """Contrôle en lecture seule (rien n'est enregistré) : rue du Grand-Pont à hauteur d'homme.
 
-usage : creneau.sh controle_grand_pont.py <dossier absolu> [essai] [fontaine] [devantures]
+usage : creneau.sh controle_grand_pont.py <dossier absolu> [epaisseur] [essai] [fontaine] [devantures]
 """
 import gc, sys
 from pathlib import Path
@@ -37,6 +37,9 @@ dv.BATIMENTS = (*dv.BATIMENTS, "18_FACADES", "21_DETAILS_MONUMENTS", "22_RUES_VI
                 "35_PAVAGE", "37_LAMPADAIRES", "38_DETAILS_RUE", "39_BORDURES_LIGNES", "41_ZONE_TEST_GRAND_PONT",
                 "44_BATIMENTS_OSM_MANQUANTS", "45_PERSONNAGES", "46_PLANTES", "50_GRENETTE", "51_BORNES_GRAND_PONT",
                 "54_MENUISERIES", "55_REZ_GRAND_PONT", "56_CASINO_N4", "58_FONTAINE_LION")
+if "epaisseur" in sys.argv:  # murs dont l'épaisseur recouvre les fenêtres
+    import epaisseur_sens
+    epaisseur_sens.corriger()
 print("RAPPORT allègement en cours", flush=True)
 dv.alleger({"GP": ((-22.0, 255.0), 45)})  # objets à plus de 180 m masqués
 
@@ -74,6 +77,10 @@ if "devantures" in sys.argv:
             ("DV_grenette", rue(-32, 310, 1.8), rue(-20, 328, 2.6), 22),
             ("DV_delice", rue(-30, 392, 1.8), rue(-19, 403, 2.8), 26),
             ("DV_croix", rue(-31, 286, 1.8), rue(-45, 295, 2.8), 22))
+
+choix = [a[5:].split(",") for a in sys.argv if a.startswith("vues=")]  # le garde mémoire ne laisse passer que ~3 vues
+if choix:
+    VUES = tuple(v for v in VUES if v[0] in choix[0])
 
 sc = bpy.context.scene
 commun.credit(sc)
