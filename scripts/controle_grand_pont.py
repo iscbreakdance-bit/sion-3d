@@ -1,6 +1,6 @@
 """Contrôle en lecture seule (rien n'est enregistré) : rue du Grand-Pont à hauteur d'homme.
 
-usage : creneau.sh controle_grand_pont.py <dossier absolu> [essai] [fontaine]
+usage : creneau.sh controle_grand_pont.py <dossier absolu> [essai] [fontaine] [devantures]
 """
 import gc, sys
 from pathlib import Path
@@ -65,6 +65,14 @@ if "essai" in sys.argv:
              ("GP_fontaine_ouest", Vector((-31.6, 247.0, z + 2.2)), cible, 35))
     if "fontaine" in sys.argv:
         VUES = VUES[4:]
+
+if "devantures" in sys.argv:
+    import essai_devantures_gp
+    essai_devantures_gp.appliquer()
+    VUES = (("DV_sud", rue(-22, 205, 1.8), rue(-12, 238, 2.6), 24),
+            ("DV_n6", rue(-21, 252, 1.8), rue(-8, 234, 2.8), 24),
+            ("DV_milieu", rue(-28, 282, 1.9), rue(-27, 325, 3.0), 26),
+            ("DV_croix", rue(-27, 297, 1.8), rue(-45, 292, 2.6), 22))
 
 sc = bpy.context.scene
 commun.credit(sc)

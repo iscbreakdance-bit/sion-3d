@@ -655,3 +655,8 @@ Puis, avec accord : `searxng` (outil de recherche local) et `07_SUIVI/visite_ima
 - Accord de l'auteur (« Oui, enregistrer ») et feu superviseur. `06_SCRIPTS/enregistrer_fontaine_lion.py` : 94 faces de l’ancienne vasque retirées, 21 objets dans `58_FONTAINE_LION`, dalles inchangées. Pic 9,2 Go, swap 0.
 - Copie datée vérifiée avant écriture (dans le dossier temporaire de la session, pas dans le projet). `SION_3D.sauvegarde.blend` toujours au 25.12. Pas de rendu de contrôle depuis le fichier enregistré.
 - Ne pas relancer `apports_veille.py` sans retirer son ancienne fontaine.
+
+## 31.12.2026, matin : photos libres téléchargées (accord de l'auteur)
+- `01_REFERENCES/photos_libres_quartiers_2026-12-31/` : 49 Wikimedia (1920 px, 1 manquante : limite du site) + 214 Flickr (RdA-CH CC BY, rouilleralain CC BY-SA), auteurs et licences dans les SOURCES.csv.
+- 6 captures Google reprises par l’auteur mises dans `flickr/_captures_google_ne_pas_utiliser/`.
+- Vues en planches : Grand-Pont (devantures, terrasses, Hôtel de Ville), place de la Gare (couvert des bus, vélos), rue de l’Industrie (bacs bleus, bornes), Aubépines, Chanoine-Berchtold (bancs), passerelle de Vissigen.
