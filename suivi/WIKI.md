@@ -26,6 +26,7 @@ Carnet à emporter : `carte/CARNET_RELEVE.pdf` (27 quartiers, une page chacun ; 
 Bilan « ce qu'on a / ce qui manque » : `carte/AI_IL_MANQUE.md`.
 
 **31.12, 16 h 50 : la modélisation reprend**, point par point : `PLAN_MODELISATION.md`. La collecte continue à côté.
+
 Essai du sol RÉUSSI (tuile 2591-1118, pic 10 045 Mo, 2 vues) : piste, champs et parkings nets. Les anciens rubans de routes posés dessus font des taches sur l'autoroute : à masquer ou retirer avec le nouveau sol. Rien enregistré.
 
 Sol : 33 tuiles aériennes à 0,5 m faites (`03_GEODATA/Orthophotos_actuelles/tuiles_05m`, 52 Mo, © swisstopo) et script `sol_05m.py` écrit pour les poser (essai d'abord sur la tuile 2591-1118, Alaïa Bay). Jamais lancé dans Blender.
@@ -165,3 +166,4 @@ Pages publiques lisibles sans compte ; pas de collecte automatique, pas de captu
 - commit 2026-12-31 15:50
 - commit 2026-12-31 18:40
 - commit 2026-12-31 21:45
+- commit 2027-01-01 06:55
