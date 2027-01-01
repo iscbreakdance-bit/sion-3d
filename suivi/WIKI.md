@@ -29,6 +29,24 @@ Bilan « ce qu'on a / ce qui manque » : `carte/AI_IL_MANQUE.md`.
 
 Alignement des toits vérifié de près (C11, textures 4096, pic 13 631 Mo) : faîtes, lucarnes et fenêtres de toit tombent juste sur la zone vue (cathédrale / vieille ville). Le flou des contrôles venait de la limite de rendu à 1024, pas du fichier.
 
+l'auteur : « Oui, les deux » : extraits ScanVan et vues 10 cm de périphérie mis à la corbeille (dossier sion_nettoyage_0101, corbeille non vidée).
+Tour/arbres (lecture seule, pic 8 853 Mo) : la maquette a DÉJÀ 17 305 arbres visibles au centre (19_NATURE_MOBILIER) : les 8 773 détections ne sont pas à ajouter telles quelles. Sommet le plus haut mesuré à Tourbillon 2 173 m : hors château, mesure à refaire.
+
+Nettoyage demandé : dossier Sion = 16,7 Go, doublons exacts 0,11 Go seulement (photos classées par lieu, gardées) ; caches à la corbeille. Candidats en attente d'accord : extraits ScanVan 5,9 Go, vues aériennes 10 cm 2,0 Go. regbl/vs.zip gardé (seule copie).
+
+
+01.01 12 h 43 : KIT 2 (kit_jardin.py) : bacs turquoise plantés (rue de l'Industrie, RdA-CH CC BY 2.0), pot géant rouge, arbre avec grille, colonne d'affichage, bornes à chaînes, lanterne ancienne, candélabre 3 globes, banc incliné, massif du rond-point (J. Korom). Dimensions ESTIMÉES, essences non identifiées. ENREGISTRÉ à 12 h 46 (1 774 327 198 octets, sha c158d615ddb514e0, pic 9 232 Mo). Reste à faire : poser les deux kits dans les vraies rues.
+
+01.01 12 h 45 : KIT DE RUE (06_SCRIPTS/kit_rue.py), méthode du skill blender-batiments-modulaires : bouche d'égout « Ville de Sion », banc fonte et bois, lampadaire à losanges, potelet, corbeille, plaque de rue (texte modifiable), bordure 2 m, trottoir 2×2 m. D'après photos J. Korom (CC BY-SA 2.0, à créditer), dimensions ESTIMÉES. Planche vue ; ENREGISTRÉ à 12 h 41 dans SION_3D (66_KIT_RUE, 8 modules hors rendu ; 1 768 476 110 octets, sha e7858a90c098da3c ; pic 9 303 Mo).
+
+01.01 12 h : Tourbillon (point 6) vérifié en lecture seule : dessus de la maquette contre swissSURFACE3D, écart médian 0,17 m sur 529 m². La grande partie bâtie au sud-est concorde ; aucune hauteur modifiée. Écarts restants : murs minces (raster 0,5 m) et tour ouest : faux écart (sans toit ; murs à 657,8 m, le sol à 653,7 m donne le niveau de la terrasse, comme le relevé).
+
+scanvan.zip supprimé avec accord (17,5 Go libérés) ; dossiers extraits conservés. Blender débloqué.
+
+01.01 11 h 20 : végétation réelle préparée SANS Blender (arbres_surface.py → 07_SUIVI/arbres_surface.json) : hauteur surface moins terrain, emprises OSM écartées. Vérifié à l'image sur une seule fenêtre (cathédrale/Planta) ; faux positifs de la place de la Planta écartés ; ailleurs non contrôlé. La mensuration officielle téléchargée ne couvre pas la commune de Sion.
+
+01.01 10 h 40 : Blender BLOQUÉ, 27 Go libres (règle du jour : plus de 30 Go). Aucun nettoyage fait. scanvan.zip (17,5 Go) : suppression à décider par l'auteur.
+
 01.01 08 h 57 : toits photo du centre ENREGISTRÉS (53 161 faces, SHA 5ec21c2d2aca4c9c, 1 766 699 820 o ; copie inchangée) et contrôlés (C10, pic 14 058 Mo : marge faible sur les grandes vues). Alignement photo/toit non vérifié de près. « © swisstopo » obligatoire sur tout rendu publié.
 
 01.01 08 h 49 : accès sud de la gare ENREGISTRÉ (SHA d6b39ceb852099c6) et contrôlé ; question Three.js posée à ChatGPT (conseil : Blender pour la ville, Three.js pour le jeu web). Suite : toits photo du centre.
