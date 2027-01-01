@@ -1,5 +1,7 @@
 # Modélisation, point par point (reprise le 31.12.2026)
 
+**Ordre depuis le 01.01 14 h (consigne de l'auteur) :** 1. toute la ville en gros (fenêtres hors centre, puis trous des routes, ponts, ouvrages) ; 2. finitions (façades réelles : Cour de Gare, avenue de la Gare, toits du centre, Vissigen).
+
 Règle pour chaque point : script, rendu de contrôle, correction, copie vérifiée, enregistrement, ligne au journal. Un seul point à la fois.
 
 | # | Point | Ce qu'on a pour le faire | État |

@@ -31,6 +31,46 @@ if "sud" in args:
     from lisser_gare import corriger
 
     corriger()
+if "industrie" in args:
+    from pose_industrie import poser as poser_bacs
+
+    poser_bacs()
+if "campus" in args:
+    from campus_facades import poser as poser_campus
+
+    poser_campus()
+if "commune" in args:
+    from facades_commune import poser as poser_commune
+
+    poser_commune()
+if "pistes" in args:
+    from nettoyer_pistes import poser as nettoyer
+
+    nettoyer()
+if "complement" in args:
+    from ouvrages_complement import poser as poser_complement
+
+    poser_complement()
+if "cimetieres" in args:
+    from cimetieres_pylones import poser as poser_cimetieres
+
+    poser_cimetieres()
+if "courgare" in args:
+    from cour_de_gare import poser as poser_courgare
+
+    poser_courgare()
+if "abords" in args:
+    from abords_cour_de_gare import poser as poser_abords
+
+    poser_abords()
+if "avenue" in args:
+    from rez_avenue_gare import poser as poser_avenue
+
+    poser_avenue()
+if "tremies" in args:
+    from tremies_gare import poser as poser_tremies
+
+    poser_tremies()
 if "toits" in args:
     from toits_photo import poser
 
@@ -59,6 +99,19 @@ VUES = {
     "C9_gare_sud": (p(*gare_v2.scene(-48, 74), 14.0), p(*gare_v2.scene(-22, 56), 0.5), 35, 25),
     "C10_toits": (*drone(-60, 260, 260, 210), 35, 45),
     "C11_toit_pres": (Vector((-100, 235, 720)), Vector((-100, 250, 500)), 50, 20),
+    "C12_industrie": (*drone(200, -478, 55, 38), 30, 40),
+    "C13_campus": (p(225, -505, 16.0), p(215, -455, 12.0), 28, 40),
+    "C14_bramois": (*drone(3050, -250, 170, 130), 32, 45),
+    "C15_aeroport": (*drone(-1900, -1200, 380, 300), 30, 45),
+    "C16_uvrier": (*drone(4000, 1500, 300, 240), 30, 45),
+    "C17_chateauneuf": (*drone(-3400, -1500, 300, 240), 30, 45),
+    "C18_champsec": (*drone(1800, 0, 320, 250), 30, 45),
+    "C19_hopital": (*drone(1830, 420, 210, 150), 30, 45),
+    "C20_cimetiere": (*drone(-801, 2166, 110, 85), 32, 40),
+    "C21_courgare": (*drone(40, -385, 120, 95), 30, 45),
+    "C22_courgare_rue": (p(-20, -455, 14.0), p(20, -375, 10.0), 26, 40),
+    "C23_avenue": (p(-165, -381, 4.0), p(-120, -359, 3.0), 24, 40),
+    "C24_tremies": (*drone(-145, -368, 25, 110), 28, 35),
     "C8_sol": (Vector((-2600, -2200, 1150)), Vector((-2500, -1500, 480)), 35, 40),
 }
 choix = next((a[5:].split(",") for a in args if a.startswith("vues=")), None)
@@ -68,7 +121,7 @@ assert VUES, "aucune vue choisie"
 dv.NOM = "61_PLANTA_V2"
 dv.BATIMENTS = (*dv.BATIMENTS, *COLLECTIONS, "18_FACADES", "19_NATURE_MOBILIER", "21_DETAILS_MONUMENTS", "22_RUES_VIEILLE_VILLE",
                 "23_MAJORIE_PLANTA_CASINO", "24_APPORTS_VEILLE", "31_MURS_OSM", "33_MOBILIER_OSM", "37_LAMPADAIRES", "38_DETAILS_RUE",
-                "49_OUVRAGES", "51_GARE_CFF", "52_GARE_ROUTIERE", "53_CASINO", "54_MENUISERIES", "57_PLANTA", "59_SOLS_VILLAGES")
+                "49_OUVRAGES", "51_GARE_CFF", "52_GARE_ROUTIERE", "53_CASINO", "54_MENUISERIES", "57_PLANTA", "59_SOLS_VILLAGES", "68_POSE_INDUSTRIE", "69_CAMPUS_FACADES", "70_FENETRES_COMMUNE", "71_COMPLEMENT", "72_CIMETIERES_PYLONES", "73_COUR_DE_GARE", "74_ABORDS_COUR_DE_GARE", "75_REZ_AVENUE_GARE", "76_TREMIES_GARE")
 dv.alleger({n: ((v[1].x, v[1].y), v[3]) for n, v in VUES.items()})
 sol = None
 dv.vider()

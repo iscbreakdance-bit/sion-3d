@@ -34,6 +34,25 @@ Tour/arbres (lecture seule, pic 8 853 Mo) : la maquette a DÉJÀ 17 305 arbres v
 
 Nettoyage demandé : dossier Sion = 16,7 Go, doublons exacts 0,11 Go seulement (photos classées par lieu, gardées) ; caches à la corbeille. Candidats en attente d'accord : extraits ScanVan 5,9 Go, vues aériennes 10 cm 2,0 Go. regbl/vs.zip gardé (seule copie).
 
+01.01 16 h : AVENUE DE LA GARE enregistrée (75 : 541 baies, 30 enseignes de commerces OSM ; dimensions estimées) et TRÉMIES (76 : 24 escaliers et garde-corps dans les creux du relief près de la gare, formes estimées ; quelques talus du relief restent visibles).
+
+
+01.01 15 h 13 : CIMETIÈRES et PYLÔNES ENREGISTRÉS (72 : 2 901 tombes génériques dans les cimetières OSM, 6 pylônes et mâts ; 1 853 823 073 octets, sha 11f1eb885ac68ca0). La passe « en gros » est faite pour bâtiments, fenêtres, routes et principaux ouvrages ; reste : finitions (façades réelles).
+
+01.01 15 h 08 : HÔPITAL et chantiers ENREGISTRÉS (71_COMPLEMENT : 10 bâtiments en chantier sans volume + passerelle rouge sur l'autoroute, hauteurs estimées ; 1 848 741 478 octets, sha 50b0aaa5d020223e). Essai en cours : cimetières et pylônes (72).
+
+01.01 15 h 00 : ARBRES de l'aéroport retirés et ENREGISTRÉ (nettoyer_pistes.py, feu superviseur conditionnel) : 258 arbres/buissons isolés et 61 morceaux d'arbres de forêt, gardés dans la collection masquée ARBRES_RETIRES (rien détruit). 1 848 491 404 octets, sha 338069757cb538de. Prochain trou : extension de l'hôpital (chantier sur la photo, pas de volume).
+
+01.01 14 h 26 : FENÊTRES de toute la commune ENREGISTRÉES (1 853 338 742 octets, sha ba53a6a9c6226d94, pic 9 565 Mo). Retrait : supprimer 70_FENETRES_COMMUNE. Feu permanent superviseur élargi à toute nouvelle collection sans modification.
+
+01.01 14 h 25 : campus ENREGISTRÉ (14 h 21, 1 774 938 256 octets, sha 86a8d0193ce3bc58). NOUVELLE CONSIGNE de l'auteur : d'abord toute la ville en gros, finitions ensuite. Essai facades_commune.py : 617 869 fenêtres hors du centre (vue Bramois bonne), feu demandé.
+
+01.01 14 h 10 : FAÇADES campus (campus_facades.py) : Industrie 21 et 23, peau bronze à montants verticaux et fenêtres hautes posée devant les volumes (rien de modifié), essai rendu bon (C12, C13). Retrait : supprimer 69_CAMPUS_FACADES. Trame, teinte, étages estimés.
+
+01.01 14 h : avis ChatGPT (conversation « Plan Blender Sion ») : 1) façades réelles de Cour de Gare puis du campus, bâtiment par bâtiment, bâtiment pilote le plus visible, contrôle sur photos ; 2) avenue de la Gare ; 3) toits du centre ; 4) périphérie en commençant par Vissigen. Campus : photos RdA-CH CC BY 2.0 (industrie/) : métal bronze à montants verticaux serrés, fenêtres hautes.
+
+01.01 13 h 30 : POSE rue de l'Industrie (pose_industrie.py) : 32 bacs relevés sur SWISSIMAGE 10 cm, essai rendu bon (C12), ENREGISTRÉ à 13 h 32 (1 774 399 489 octets, sha 022b5ff1946f6eee, pic 11 598 Mo). Retrait possible : supprimer la collection 68_POSE_INDUSTRIE. Les deux grands immeubles voisins ont des façades génériques : à reprendre.
+
 
 01.01 12 h 43 : KIT 2 (kit_jardin.py) : bacs turquoise plantés (rue de l'Industrie, RdA-CH CC BY 2.0), pot géant rouge, arbre avec grille, colonne d'affichage, bornes à chaînes, lanterne ancienne, candélabre 3 globes, banc incliné, massif du rond-point (J. Korom). Dimensions ESTIMÉES, essences non identifiées. ENREGISTRÉ à 12 h 46 (1 774 327 198 octets, sha c158d615ddb514e0, pic 9 232 Mo). Reste à faire : poser les deux kits dans les vraies rues.
 
@@ -204,3 +223,4 @@ Pages publiques lisibles sans compte ; pas de collecte automatique, pas de captu
 - commit 2026-12-31 21:45
 - commit 2027-01-01 06:55
 - commit 2027-01-01 10:09
+- commit 2027-01-01 13:08

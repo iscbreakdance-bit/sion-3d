@@ -121,7 +121,6 @@
 - Résultat : 25 213 faces passées en gris/ardoise (6 niveaux, matériaux « Toit photo 0..5 »), tuile conservée là où la photo est rouge (rouge−bleu ≥ 12, ~12 % des faces). Monuments et toits plats non touchés. Enregistré. Contrôle (07_SUIVI/quartier/modele_zone2.jpg vs ortho_zone.jpg) : couleurs nettement plus proches de la photo.
 - Réserve : la photo contient déjà ses ombres, donc certains toits peuvent sortir un peu clairs ou sombres.
 - Toits recolorés étendus à tout le secteur fin (|x|,|y| < 1000 m) : 7 075 faces de plus en gris/ardoise (36 objets). Nouveau toits_echantillonner.py (échantillonnage hors Blender). Contrôle PT_toits4.jpg (vers (800,−400)) : toits cohérents avec la photo.
-- Échange avec la session ITK World (jeu Unreal) : chemins et CRS transmis en lecture seule ; rappel qu'aucun export Unreal n'est préparé (décision l'auteur/superviseur du 18.12).
 
 ## 18.12.2026 — Rendus de suivi refaits
 - rendus_tous.py : les 35 images de 07_SUIVI/rendus refaites avec toutes les corrections du jour (murs/falaises, toits d'après la photo, volumes ancrés, fenêtres). Crédit « © swisstopo · © OpenStreetMap contributors » sur chacune. Vue d'ensemble : 07_SUIVI/rendus/SION_ensemble.jpg.
@@ -204,7 +203,6 @@
 - Position réelle des candélabres non relevée ; Palais du Gouvernement rose/ocre à volets rouges : à vérifier dans le modèle.
 
 ## 2026-12-19 — Pack d'assets : planches par famille + 30 composants 3D réutilisables
-- Pack reçu (ITK_SION_Assets_References_v1.0.zip) extrait tel quel dans 01_REFERENCES/PACK_ASSETS_IA_v1/ (marqué « IMAGES GÉNÉRÉES PAR IA »). Les directives du pack disent de travailler sur une copie DEV ; je garde la règle de l'auteur (un seul SION_3D.blend, pas de copie) : le .blend d'images du pack n'est PAS importé (11 Mo d'images dans un fichier de 1,15 Go), les références restent sur disque.
 - 01_REFERENCES/PLANCHES_FAMILLES/ : 5 planches (mobilier, végétation, signalisation/voirie, architecture, terrasses/patrimoine) : concept IA | rendu 3D | photos RÉELLES de contexte (Commons). Script : planches_familles.py.
 - `composants_sion.py` (rc=0, relancé 3 fois après corrections banc courbe/porte/lanterne) : collection 40_COMPOSANTS dans SION_3D.blend = 30 composants low-poly (origine au sol, avant -Y, 2 120 sommets au total), marqués asset, salle d'expo à (3000,-9000) hors ville, exclus du rendu, propriétés : famille, statut MESH_DEV_CONCEPT_IA, dimensions ESTIMÉES, concept IA, preuve. Rendus de contrôle : 07_SUIVI/composants/ (30 PNG).
 - Registre du projet : 01_REFERENCES/REGISTRE_ASSETS_SION.csv (statut, preuve, conformité). LISEZMOI_REFERENCES_SION.md.
