@@ -253,3 +253,15 @@ Audit (07_SUIVI/audit_v1.json) puis : 130 arbres mal placés rangés dans ARBRES
 (matin, midi, soir, nuit : texte « eclairages.py » dans le fichier, positions de soleil estimées, image carte/ECLAIRAGES_v1.jpg).
 Vérifiés : balcons (sous les avant-toits ; au plus 4 % noyés dans un voisin, sans effet visible), chemins en hauteur (talus,
 passages dénivelés ; un raccord abîmé vers scène 175/-846), aucun objet sans matériau ni image introuvable.
+- commit 2027-01-01 21:48
+
+01.01 soir : audit visuel (3 vues × 18 quartiers) fait. Défaut trouvé : hors du centre, fenêtres en double (matériau des murs
++ calque 70_FENETRES_COMMUNE). Correction testée (masquer le calque 70), enregistrement en attente du feu superviseur.
+
+01.01 23 h : COMPLÉMENTS tirés des données déjà présentes (complements_v11.py) : 108_AEROPORT_MARQUAGES (piste, 182 voies, 24
+héliports ; le seuil et le numéro viennent de la photo), 109_HANGARS_PORTES (26, estimées), 110_JARDINS_PARCS (516 arbustes dans
+67 jardins et parcs hors centre, estimés), 111_BOITES_LIVRES (7, positions OSM). Ponts : six principaux contrôlés. Toits du centre :
+contrôle à l'image non fait (garde mémoire, 17 Go).
+
+01.01 23 h 35 : 112_PLAQUES_RUES et 113_NUMEROS_MAISONS enregistrés. Version 1.0 close (07_SUIVI/ARCHIVE_V1.md). Les données
+déjà présentes sont pratiquement épuisées : la suite demande de nouvelles requêtes OpenStreetMap (accord de l'auteur) ou des photos.

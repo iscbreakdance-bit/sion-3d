@@ -132,6 +132,22 @@ if "corr2" in args:
     from corrections_106 import poser as poser_c2
 
     poser_c2()
+if "dedoub" in args:
+    from dedoublonner_fenetres import dedoublonner
+
+    dedoublonner()
+for nom_c in [y for x in args if x.startswith("cacher=") for y in x[7:].split(",")]:  # essai : ce calque n'est pas rendu
+    bpy.data.collections[nom_c].hide_render = True
+    for o_c in bpy.data.collections[nom_c].all_objects:
+        o_c.hide_render = True
+if "v11" in args:
+    from complements_v11 import poser as poser_v11
+
+    poser_v11()
+if "plaques" in args:
+    from plaques_rues import poser as poser_pl
+
+    poser_pl()
 if "toits" in args:
     from toits_photo import poser
 
@@ -192,6 +208,15 @@ VUES = {
     "C47_chemin": (*drone(430, -722, 22, 40), 30, 40),
     "C48_chemin2": (*drone(175, -846, 25, 45), 30, 40),
     "C49_toits": (*drone(60, 60, 70, 90), 30, 40),
+    "P1_pont": (*drone(330, -784, 110, 60), 30, 45),
+    "P2_pont": (*drone(1695, 504, 110, 60), 30, 45),
+    "P3_pont": (*drone(397, -311, 110, 60), 30, 45),
+    "P4_pont": (*drone(2118, 788, 110, 60), 30, 45),
+    "P5_pont": (*drone(1063, 693, 110, 60), 30, 45),
+    "P6_pont": (*drone(-735, -1514, 110, 60), 30, 45),
+    "V1_piste": (*drone(-3480, -1598, 130, 120), 30, 60),
+    "V2_helico": (*drone(-1149, -1101, 70, 75), 30, 60),
+    "V3_hangars": (*drone(-1611, -1056, 140, 90), 30, 60),
     "C45_tourbillon": (*drone(487, 564, 120, 60), 30, 40),
     "C46_stade": (*drone(1190, 200, 140, 90), 30, 40),
     "C41_parking": (*drone(1095, 318, 55, 32), 32, 40),
@@ -212,6 +237,12 @@ if zone:  # trois vues d'un quartier : aérienne, oblique, à hauteur de piéton
     z = Vector((0, 0, 1.7))
     VUES = {f"{zone}_1_aerien": (*drone(c.x, c.y, 380, 300), 30, 60), f"{zone}_2_oblique": (*drone(c.x, c.y, 100, 60), 30, 45),
             f"{zone}_3_pieton": (ici + z, la + z, 24, 30)}
+if "plaques" in args:  # gros plans sur une plaque de rue et un numéro proches du centre
+    for cle, col_n, recul in (("N1_plaque", "112_PLAQUES_RUES", 5.0), ("N2_numero", "113_NUMEROS_MAISONS", 2.5)):
+        o = min(bpy.data.collections[col_n].objects, key=lambda o: (o.location.x - 3320) ** 2 + (o.location.y - 85) ** 2)
+        r = o.rotation_euler.z
+        vers = Vector((__import__("math").sin(r), -__import__("math").cos(r), 0))
+        VUES[cle] = (o.location + vers * recul, o.location.copy(), 35, 30)
 choix = next((a[5:].split(",") for a in args if a.startswith("vues=")), None)
 if choix:
     VUES = {n: v for n, v in VUES.items() if n in choix}
@@ -250,6 +281,20 @@ for nom, (pos, but, cam.lens, _) in VUES.items():
             regler(amb)
         sc.render.filepath = str(sortie / (f"{nom}_{amb}.jpg" if amb else f"{nom}.jpg"))
         bpy.ops.render.render(write_still=True)
+        if "rayons" in args:  # diagnostic : quels objets sont réellement sous ces pixels
+            bpy.context.view_layer.update()
+            dg = bpy.context.evaluated_depsgraph_get()
+            q = (but - pos).to_track_quat("-Z", "Y")
+            for px, py in ((678, 240), (690, 200), (750, 160), (730, 200), (45, 225), (55, 248)):
+                d = q @ Vector(((px - 480) / 960 * 36 / cam.lens, -(py - 320) / 960 * 36 / cam.lens, -1)).normalized()
+                ok, pt_, n_, i_, ob_, _m = sc.ray_cast(dg, pos, d)
+                if ok:
+                    me_ = ob_.data
+                    print("RAPPORT rayon", (px, py), ob_.name, me_.materials[me_.polygons[i_].material_index].name if me_.materials and i_ < len(me_.polygons) else "?",
+                          round((pt_ - pos).length, 2), flush=True)
+                else:
+                    print("RAPPORT rayon", (px, py), "rien", flush=True)
+            print("RAPPORT restants", sorted(o.name for o in bpy.context.view_layer.objects if o.type == "MESH" and not o.hide_render and "Fenetre" in o.name)[:20], flush=True)
         print("RAPPORT vue", sc.render.filepath, flush=True)
 print("RAPPORT contrôle terminé, rien enregistré")
 print("RESULTAT=OK", flush=True)
