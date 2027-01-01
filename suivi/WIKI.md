@@ -27,6 +27,24 @@ Bilan « ce qu'on a / ce qui manque » : `carte/AI_IL_MANQUE.md`.
 
 **31.12, 16 h 50 : la modélisation reprend**, point par point : `PLAN_MODELISATION.md`. La collecte continue à côté.
 
+Alignement des toits vérifié de près (C11, textures 4096, pic 13 631 Mo) : faîtes, lucarnes et fenêtres de toit tombent juste sur la zone vue (cathédrale / vieille ville). Le flou des contrôles venait de la limite de rendu à 1024, pas du fichier.
+
+01.01 08 h 57 : toits photo du centre ENREGISTRÉS (53 161 faces, SHA 5ec21c2d2aca4c9c, 1 766 699 820 o ; copie inchangée) et contrôlés (C10, pic 14 058 Mo : marge faible sur les grandes vues). Alignement photo/toit non vérifié de près. « © swisstopo » obligatoire sur tout rendu publié.
+
+01.01 08 h 49 : accès sud de la gare ENREGISTRÉ (SHA d6b39ceb852099c6) et contrôlé ; question Three.js posée à ChatGPT (conseil : Blender pour la ville, Three.js pour le jeu web). Suite : toits photo du centre.
+
+01.01 08 h 29 : carrefour Porte-Neuve ENREGISTRÉ (code 0, 1 766 552 862 o, SHA f5db5135cf43748e ; copie inchangée 5d800aa8139b7ab7) et contrôlé (C5). Les bordures manquent sur le rendu de contrôle car il n'inclut pas 39_BORDURES_LIGNES. Reste un creux à gauche près du bâtiment. Suite : accès sud de la gare.
+
+Porte-Neuve, essai réussi (lisser_rue.py, sol aplani + chaussée continue, pic 13 350 Mo) : nettement plus lisse, il reste un creux à gauche près du bâtiment. Enregistrement en attente du feu superviseur.
+
+01.01 08 h 15 : masquage des champs unis ENREGISTRÉ (vérifié). Les choix d'ordre des travaux passent désormais par un avis de ChatGPT. ChatGPT, consulté : A) rue Porte-Neuve / Ritz, puis C) gare, puis B) toits. Méthode : profil de route lissé, chaussée continue, terrain raccordé sur 2 à 4 m, anciens rubans masqués.
+
+Essai « sans aplats » RÉUSSI (01.01, masquer_aplats.py : 5 objets VILLAGE masqués, pic 11 542 Mo) : la photo aérienne réapparaît autour de l'aérodrome et d'Alaïa Bay. Pas encore enregistré : accord de l'auteur demandé.
+
+CONTRÔLE du fichier enregistré (01.01, 8 vues, pic 15 045 Mo sur 16 000, rien enregistré) : les 7 collections et les 33 sols sont présents. Les 0 doublon sur 18 et 54 sont attendus (même résultat à l'essai, tout venait de 03). Défauts vus : grands aplats de champs OSM qui cachent le nouveau sol (aérodrome, Alaïa Bay) ; sol bosselé et rubans de route rue Ritz / Porte-Neuve ; accès sud de la gare. En attente de la réponse de l'auteur.
+
+ENREGISTRÉ le 01.01 à 06 h 52 (accord « Tout » de l'auteur, feu superviseur) : les sept passages en code 0 — murs, rues, stade, Planta, gare, Alaïa Bay/Mont d'Orge, sol (33 tuiles). SION_3D.blend = 1 766 438 013 octets. La copie d'avant reste dans SION_3D.sauvegarde.blend jusqu'à ce que l'auteur ait vu le résultat. À vérifier : 0 doublon retiré sur les ruines (54 et 18) au dernier passage ; rendu de contrôle pas encore fait.
+
 Essai du sol RÉUSSI (tuile 2591-1118, pic 10 045 Mo, 2 vues) : piste, champs et parkings nets. Les anciens rubans de routes posés dessus font des taches sur l'autoroute : à masquer ou retirer avec le nouveau sol. Rien enregistré.
 
 Sol : 33 tuiles aériennes à 0,5 m faites (`03_GEODATA/Orthophotos_actuelles/tuiles_05m`, 52 Mo, © swisstopo) et script `sol_05m.py` écrit pour les poser (essai d'abord sur la tuile 2591-1118, Alaïa Bay). Jamais lancé dans Blender.
@@ -167,3 +185,4 @@ Pages publiques lisibles sans compte ; pas de collecte automatique, pas de captu
 - commit 2026-12-31 18:40
 - commit 2026-12-31 21:45
 - commit 2027-01-01 06:55
+- commit 2027-01-01 10:09

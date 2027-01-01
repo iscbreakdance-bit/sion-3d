@@ -16,3 +16,10 @@ Règle pour chaque point : script, rendu de contrôle, correction, copie vérifi
 | 10 | Alaïa Bay (Îles) et ruines de Mont d'Orge | vues aériennes 10 cm, OSM, modèle de surface | essai réussi et ruines corrigées le 31.12 ; accord de l'auteur demandé pour enregistrer |
 
 Les façades des quartiers rouges ne sont pas inventées : elles attendent les photos.
+
+**01.01 06 h 52 : points réussis en essai enregistrés dans SION_3D.blend** (murs, Grand-Pont, rues, stade, Planta, gare, Alaïa Bay, Mont d'Orge, sol 0,5 m). Reste à faire : rendu de contrôle du fichier enregistré.
+
+
+01.01 08 h 29 : champs unis masqués et carrefour Porte-Neuve lissé, enregistrés. Suite (avis ChatGPT, suivi) : accès sud de la gare, puis toits photographiques du centre. Reste : creux à gauche à la Porte-Neuve.
+
+01.01 08 h 57 : enregistrés aussi l'accès sud de la gare et les toits photo du centre. Suite : végétation réelle, façades du centre, quartiers périphériques ; surveiller la mémoire (14 Go sur les grandes vues).
