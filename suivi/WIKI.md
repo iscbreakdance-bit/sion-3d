@@ -34,6 +34,14 @@ Tour/arbres (lecture seule, pic 8 853 Mo) : la maquette a DÉJÀ 17 305 arbres v
 
 Nettoyage demandé : dossier Sion = 16,7 Go, doublons exacts 0,11 Go seulement (photos classées par lieu, gardées) ; caches à la corbeille. Candidats en attente d'accord : extraits ScanVan 5,9 Go, vues aériennes 10 cm 2,0 Go. regbl/vs.zip gardé (seule copie).
 
+01.01 18 h 55 : losanges clairs sur un terrain de foot : cause non trouvée (ni l'ancien gazon OSM_terrains_sport, ni le relief 10 m ; essais sans enregistrement). Laissé en l'état.
+
+01.01 17 h 15 : 4 725 ARBRES retirés des bâtiments et des chaussées (gardés dans ARBRES_RETIRES, feu superviseur), ENREGISTRÉ : 1 911 792 632 octets, sha 8760052d9a0538da. Un essai avait été coupé par le garde mémoire (16,0 Go), rien enregistré ; relancé sans les toits photo (pic 14,3 Go).
+
+01.01 17 h 05 : TERRAINS DE SPORT (79 : contours OSM, équipements estimés) enregistrés ; 438 arbres retirés des terrains (gardés dans ARBRES_RETIRES, feu superviseur ; ce feu vaut aussi pour les prochains arbres mal placés). 1 911 595 961 octets, sha 0ce4f528c3a018b1.
+
+01.01 16 h 15 : TOITS DU CENTRE (77 : 700 lucarnes, 957 cheminées) et LAMPADAIRES DE COMMUNE (78 : 11 613 mâts le long des rues habitées) enregistrés ; positions estimées.
+
 01.01 16 h : AVENUE DE LA GARE enregistrée (75 : 541 baies, 30 enseignes de commerces OSM ; dimensions estimées) et TRÉMIES (76 : 24 escaliers et garde-corps dans les creux du relief près de la gare, formes estimées ; quelques talus du relief restent visibles).
 
 
@@ -224,3 +232,4 @@ Pages publiques lisibles sans compte ; pas de collecte automatique, pas de captu
 - commit 2027-01-01 06:55
 - commit 2027-01-01 10:09
 - commit 2027-01-01 13:08
+- commit 2027-01-01 15:59

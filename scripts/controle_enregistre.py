@@ -71,6 +71,34 @@ if "tremies" in args:
     from tremies_gare import poser as poser_tremies
 
     poser_tremies()
+if "lucarnes" in args:
+    from toits_centre import poser as poser_lucarnes
+
+    poser_lucarnes()
+if "lampes" in args:
+    from lampadaires_rues import poser as poser_lampes
+
+    poser_lampes()
+if "sports" in args:
+    from terrains_sport import poser as poser_sports
+
+    poser_sports()
+if "arbressport" in args:
+    from arbres_terrains import poser as poser_arbres
+
+    poser_arbres()
+if "arbresbatis" in args:
+    from arbres_batis import poser as poser_arbres_batis
+
+    poser_arbres_batis()
+if "ancienssols" in args:
+    from ancien_sol_sport import poser as poser_anciens_sols
+
+    poser_anciens_sols()
+if "retouche" in args:
+    from retouche_terrains import poser as poser_retouche
+
+    poser_retouche()
 if "toits" in args:
     from toits_photo import poser
 
@@ -112,6 +140,11 @@ VUES = {
     "C22_courgare_rue": (p(-20, -455, 14.0), p(20, -375, 10.0), 26, 40),
     "C23_avenue": (p(-165, -381, 4.0), p(-120, -359, 3.0), 24, 40),
     "C24_tremies": (*drone(-145, -368, 25, 110), 28, 35),
+    "C25_toits": (*drone(-40, 320, 70, 75), 30, 45),
+    "C26_vissigen": (*drone(1051, -847, 110, 90), 30, 40),
+    "C27_vissigen_rue": (p(991, -887, 3.0), p(1071, -837, 3.0), 24, 40),
+    "C28_foot": (*drone(2555, 416, 110, 75), 30, 40),
+    "C29_tennis": (*drone(1364, 340, 80, 55), 30, 40),
     "C8_sol": (Vector((-2600, -2200, 1150)), Vector((-2500, -1500, 480)), 35, 40),
 }
 choix = next((a[5:].split(",") for a in args if a.startswith("vues=")), None)
@@ -121,7 +154,7 @@ assert VUES, "aucune vue choisie"
 dv.NOM = "61_PLANTA_V2"
 dv.BATIMENTS = (*dv.BATIMENTS, *COLLECTIONS, "18_FACADES", "19_NATURE_MOBILIER", "21_DETAILS_MONUMENTS", "22_RUES_VIEILLE_VILLE",
                 "23_MAJORIE_PLANTA_CASINO", "24_APPORTS_VEILLE", "31_MURS_OSM", "33_MOBILIER_OSM", "37_LAMPADAIRES", "38_DETAILS_RUE",
-                "49_OUVRAGES", "51_GARE_CFF", "52_GARE_ROUTIERE", "53_CASINO", "54_MENUISERIES", "57_PLANTA", "59_SOLS_VILLAGES", "68_POSE_INDUSTRIE", "69_CAMPUS_FACADES", "70_FENETRES_COMMUNE", "71_COMPLEMENT", "72_CIMETIERES_PYLONES", "73_COUR_DE_GARE", "74_ABORDS_COUR_DE_GARE", "75_REZ_AVENUE_GARE", "76_TREMIES_GARE")
+                "49_OUVRAGES", "51_GARE_CFF", "52_GARE_ROUTIERE", "53_CASINO", "54_MENUISERIES", "57_PLANTA", "59_SOLS_VILLAGES", "68_POSE_INDUSTRIE", "69_CAMPUS_FACADES", "70_FENETRES_COMMUNE", "71_COMPLEMENT", "72_CIMETIERES_PYLONES", "73_COUR_DE_GARE", "74_ABORDS_COUR_DE_GARE", "75_REZ_AVENUE_GARE", "76_TREMIES_GARE", "77_TOITS_CENTRE", "78_LAMPADAIRES_RUES", "79_TERRAINS_SPORT", "80_RETOUCHE_TERRAINS")
 dv.alleger({n: ((v[1].x, v[1].y), v[3]) for n, v in VUES.items()})
 sol = None
 dv.vider()

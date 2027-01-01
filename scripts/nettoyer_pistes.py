@@ -51,15 +51,17 @@ def interdit(p, lignes, aires):
     return False
 
 
-def poser():
-    lignes, aires = zones()
-    xs = [p.x for a, b, _ in lignes for p in (a, b)]
-    ys = [p.y for a, b, _ in lignes for p in (a, b)]
-    x0, x1, y0, y1 = min(xs) - 300, max(xs) + 300, min(ys) - 300, max(ys) + 300
+def poser(surfaces=None, masque=None):
+    lignes, aires = ([], []) if masque else surfaces or zones()
+    xs = [p.x for a, b, _ in lignes for p in (a, b)] + [p.x for r in aires for p in r] or [0]
+    ys = [p.y for a, b, _ in lignes for p in (a, b)] + [p.y for r in aires for p in r] or [0]
+    x0, x1, y0, y1 = (-9000, 9000, -9000, 9000) if masque else (min(xs) - 300, max(xs) + 300, min(ys) - 300, max(ys) + 300)
     total, isoles = 0, []
     # superviseur : rien n'est détruit, ce qui est retiré va dans une collection masquée
-    gardes = bpy.data.collections.new("ARBRES_RETIRES")
-    bpy.context.scene.collection.children.link(gardes)
+    gardes = bpy.data.collections.get("ARBRES_RETIRES")
+    if not gardes:
+        gardes = bpy.data.collections.new("ARBRES_RETIRES")
+        bpy.context.scene.collection.children.link(gardes)
     gardes.hide_render = gardes.hide_viewport = True
     # users_collection parcourt toute la scène à chaque appel : on part des collections
     objets = [o for nom in ("19_NATURE_MOBILIER", "29_OSM_COMMUNE", "46_PLANTES") if nom in bpy.data.collections
@@ -70,7 +72,8 @@ def poser():
             continue
         nom = o.name.lower()
         if nom.startswith(("arbre", "plante_buisson")):
-            if interdit(o.matrix_world.translation.xy, lignes, aires):
+            pied = o.matrix_world.translation
+            if masque(np.array([[pied.x, pied.y]]))[0] if masque else interdit(pied.xy, lignes, aires):
                 isoles.append(o)
             continue
         if not nom.startswith(("osm_foret", "osm_vergers", "osm_arbres")):
@@ -92,10 +95,15 @@ def poser():
                 dans_zone |= ((a + np.outer(s, ab) - p) ** 2).sum(1) < demi * demi
             for r in aires:
                 dedans = np.zeros(len(p), bool)
+                boite = (p[:, 0] >= min(q.x for q in r)) & (p[:, 0] <= max(q.x for q in r)) & (p[:, 1] >= min(q.y for q in r)) & (p[:, 1] <= max(q.y for q in r))
+                if not boite.any():
+                    continue
                 for a, b in zip(r, r[1:] + r[:1]):
                     if a.y != b.y:
                         dedans ^= ((a.y > p[:, 1]) != (b.y > p[:, 1])) & (p[:, 0] < (b.x - a.x) * (p[:, 1] - a.y) / (b.y - a.y) + a.x)
                 dans_zone |= dedans
+            if masque:
+                dans_zone = masque(p)
             marques[proches] = dans_zone
         retires = 0
         if marques.any():
