@@ -34,6 +34,18 @@ Tour/arbres (lecture seule, pic 8 853 Mo) : la maquette a DÉJÀ 17 305 arbres v
 
 Nettoyage demandé : dossier Sion = 16,7 Go, doublons exacts 0,11 Go seulement (photos classées par lieu, gardées) ; caches à la corbeille. Candidats en attente d'accord : extraits ScanVan 5,9 Go, vues aériennes 10 cm 2,0 Go. regbl/vs.zip gardé (seule copie).
 
+01.01 21 h : AMÉNAGEMENTS OSM de l'auteur enregistrés (101 à 104 : 449 parkings et 508 places marqués, 106 entrées, 348 haies, 29 clôtures, 144 portails/barrières ; souterrains non posés) et 153 PANNEAUX stop/cédez (100). Données dans 03_GEODATA/OSM_amenagements_2027-01-01 (© OpenStreetMap, ODbL). Correctif : le rendu de contrôle cachait les collections après la 81 ; Saint-Guérin et La Muraz revérifiés. L'archive de code d'un autre jeu n'a pas été utilisée.
+
+01.01 20 h 10 : maisons des villages enregistrées (Maragnénaz 6, La Muraz 36, Turin 62, Salins 24, Les Agettes 83 : porte, auvent, cheminée, parfois balcon ; estimés) ; carte à jour, seules les Îles en rouge.
+
+01.01 19 h 55 : balcons et entrées estimés enregistrés dans les quartiers de la carte (collections 81 à 99) ; restent en volumes (rouge) : Îles, Maragnénaz, La Muraz, Salins, Les Agettes, Turin (surtout des maisons, que le script d'immeubles ne traite pas). Prochain travail : détails réels d'après photos.
+
+01.01 19 h 40 : SOL (grain sur 38 matières, feu superviseur), CHAMPSEC (balcons Petit/Grand, toits de l'hôpital) et CHÂTEAUNEUF (72 immeubles, 803 balcons estimés) enregistrés ; carte à jour.
+
+01.01 19 h 07 : ARBRES enregistrés (3 formes partagées refaites, ~156 000 instances ; anciennes gardées « ancien_… » ; feu superviseur ; 1 913 377 507 octets, sha 2e190d6d18f089e7). Sol : le centre est à 10 cm, la périphérie à 50 cm ; mieux demanderait un téléchargement swisstopo (accord nécessaire).
+
+01.01 19 h 05 : VISSIGEN enregistré (81 : balcons sud et entrées de 56 immeubles, 965 balcons estimés) ; carte des zones à jour. ChatGPT consulté : finir Vissigen, puis ARBRES de toute la ville, SOL, puis Champsec, Châteauneuf, Saint-Guérin, Platta, Bramois, Uvrier, Pont-de-la-Morge, Aéroport et Îles, Salins et Agettes. Ne pas multiplier balcons et fenêtres partout ; carte à jour après chaque zone.
+
 01.01 18 h 55 : losanges clairs sur un terrain de foot : cause non trouvée (ni l'ancien gazon OSM_terrains_sport, ni le relief 10 m ; essais sans enregistrement). Laissé en l'état.
 
 01.01 17 h 15 : 4 725 ARBRES retirés des bâtiments et des chaussées (gardés dans ARBRES_RETIRES, feu superviseur), ENREGISTRÉ : 1 911 792 632 octets, sha 8760052d9a0538da. Un essai avait été coupé par le garde mémoire (16,0 Go), rien enregistré ; relancé sans les toits photo (pic 14,3 Go).
@@ -233,3 +245,11 @@ Pages publiques lisibles sans compte ; pas de collecte automatique, pas de captu
 - commit 2027-01-01 10:09
 - commit 2027-01-01 13:08
 - commit 2027-01-01 15:59
+- commit 2027-01-01 18:50
+
+## 01.01 21 h 30 : FINITION v1.0 (plan ChatGPT, 07_SUIVI/PLAN_V1.md)
+Audit (07_SUIVI/audit_v1.json) puis : 130 arbres mal placés rangés dans ARBRES_RETIRES ; 105_MURS_CENTRE (42 murs, hauteurs estimées) ;
+106_VOLUMES_MANQUANTS (22 bâtiments ; première version posait des blocs sur Tourbillon et le stade, corrigée) ; 107_ECLAIRAGES
+(matin, midi, soir, nuit : texte « eclairages.py » dans le fichier, positions de soleil estimées, image carte/ECLAIRAGES_v1.jpg).
+Vérifiés : balcons (sous les avant-toits ; au plus 4 % noyés dans un voisin, sans effet visible), chemins en hauteur (talus,
+passages dénivelés ; un raccord abîmé vers scène 175/-846), aucun objet sans matériau ni image introuvable.

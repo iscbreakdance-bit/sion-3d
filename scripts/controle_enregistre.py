@@ -99,6 +99,39 @@ if "retouche" in args:
     from retouche_terrains import poser as poser_retouche
 
     poser_retouche()
+for a in args:
+    if a.startswith("quartier="):
+        from quartier_balcons import poser as poser_quartier
+
+        poser_quartier(a.split("=")[1])
+if "beauxarbres" in args:
+    from beaux_arbres import poser as poser_beaux
+
+    poser_beaux()
+if "soldetail" in args:
+    from sol_detail import poser as poser_sol_detail
+
+    poser_sol_detail()
+if "tohopital" in args:
+    from toits_hopital import poser as poser_toits_hopital
+
+    poser_toits_hopital()
+if "maisons" in args:
+    from maisons import poser as poser_maisons
+
+    poser_maisons()
+if "panneaux" in args:
+    from panneaux import poser as poser_panneaux
+
+    poser_panneaux()
+if "amenagements" in args:
+    from amenagements import poser as poser_amenagements
+
+    poser_amenagements()
+if "corr2" in args:
+    from corrections_106 import poser as poser_c2
+
+    poser_c2()
 if "toits" in args:
     from toits_photo import poser
 
@@ -145,8 +178,40 @@ VUES = {
     "C27_vissigen_rue": (p(991, -887, 3.0), p(1071, -837, 3.0), 24, 40),
     "C28_foot": (*drone(2555, 416, 110, 75), 30, 40),
     "C29_tennis": (*drone(1364, 340, 80, 55), 30, 40),
+    "C30_rhone": (*drone(647, -312, 130, 80), 28, 40),
+    "C31_bramois": (*drone(3288, -582, 120, 70), 30, 40),
+    "C32_quartier": (*drone(1118, -381, 95, 55), 30, 40),
+    "C33_champsec": (*drone(1827, 416, 150, 90), 30, 40),
+    "C34_chateauneuf": (*drone(-4351, -1374, 150, 90), 30, 40),
+    "C35_stguerin": (*drone(-900, -67, 140, 85), 30, 40),
+    "C36_platta": (*drone(242, 765, 140, 85), 30, 40),
+    "C37_salins": (*drone(85, -1936, 130, 80), 30, 40),
+    "C38_muraz": (*drone(-2103, 357, 60, 35), 35, 40),
+    "C39_iles": (*drone(-2693, -2099, 220, 120), 30, 40),
+    "C40_panneau": (*drone(832, -371, 22, 9), 35, 40),
+    "C47_chemin": (*drone(430, -722, 22, 40), 30, 40),
+    "C48_chemin2": (*drone(175, -846, 25, 45), 30, 40),
+    "C49_toits": (*drone(60, 60, 70, 90), 30, 40),
+    "C45_tourbillon": (*drone(487, 564, 120, 60), 30, 40),
+    "C46_stade": (*drone(1190, 200, 140, 90), 30, 40),
+    "C41_parking": (*drone(1095, 318, 55, 32), 32, 40),
+    "C42_haies": (*drone(2645, -312, 55, 32), 32, 40),
+    "C43_clotures": (*drone(-753, -1507, 55, 32), 32, 40),
+    "C44_portails": (*drone(-2781, -1600, 55, 32), 32, 40),
     "C8_sol": (Vector((-2600, -2200, 1150)), Vector((-2500, -1500, 480)), 35, 40),
 }
+zone = next((x[5:] for x in args if x.startswith("zone=")), None)
+if zone:  # trois vues d'un quartier : aérienne, oblique, à hauteur de piéton sur le chemin le plus proche du centre
+    from quartier_balcons import QUARTIERS, local
+
+    c = local({"lat": QUARTIERS[zone][0], "lon": QUARTIERS[zone][1]})
+    rues = [o.matrix_world @ v.co for n in ("05_ROUTES_SWISSTLM3D", "14_CHEMINS_SECTEUR", "36_ROUTES_FUSION")
+            for o in bpy.data.collections[n].objects if o.type == "MESH" for v in o.data.vertices]
+    ici = min(rues, key=lambda v: (v.x - c.x) ** 2 + (v.y - c.y) ** 2)
+    la = min(rues, key=lambda v: abs(((v.x - ici.x) ** 2 + (v.y - ici.y) ** 2) ** 0.5 - 30))
+    z = Vector((0, 0, 1.7))
+    VUES = {f"{zone}_1_aerien": (*drone(c.x, c.y, 380, 300), 30, 60), f"{zone}_2_oblique": (*drone(c.x, c.y, 100, 60), 30, 45),
+            f"{zone}_3_pieton": (ici + z, la + z, 24, 30)}
 choix = next((a[5:].split(",") for a in args if a.startswith("vues=")), None)
 if choix:
     VUES = {n: v for n, v in VUES.items() if n in choix}
@@ -154,7 +219,9 @@ assert VUES, "aucune vue choisie"
 dv.NOM = "61_PLANTA_V2"
 dv.BATIMENTS = (*dv.BATIMENTS, *COLLECTIONS, "18_FACADES", "19_NATURE_MOBILIER", "21_DETAILS_MONUMENTS", "22_RUES_VIEILLE_VILLE",
                 "23_MAJORIE_PLANTA_CASINO", "24_APPORTS_VEILLE", "31_MURS_OSM", "33_MOBILIER_OSM", "37_LAMPADAIRES", "38_DETAILS_RUE",
-                "49_OUVRAGES", "51_GARE_CFF", "52_GARE_ROUTIERE", "53_CASINO", "54_MENUISERIES", "57_PLANTA", "59_SOLS_VILLAGES", "68_POSE_INDUSTRIE", "69_CAMPUS_FACADES", "70_FENETRES_COMMUNE", "71_COMPLEMENT", "72_CIMETIERES_PYLONES", "73_COUR_DE_GARE", "74_ABORDS_COUR_DE_GARE", "75_REZ_AVENUE_GARE", "76_TREMIES_GARE", "77_TOITS_CENTRE", "78_LAMPADAIRES_RUES", "79_TERRAINS_SPORT", "80_RETOUCHE_TERRAINS")
+                "49_OUVRAGES", "51_GARE_CFF", "52_GARE_ROUTIERE", "53_CASINO", "54_MENUISERIES", "57_PLANTA", "59_SOLS_VILLAGES", "68_POSE_INDUSTRIE", "69_CAMPUS_FACADES", "70_FENETRES_COMMUNE", "71_COMPLEMENT", "72_CIMETIERES_PYLONES", "73_COUR_DE_GARE", "74_ABORDS_COUR_DE_GARE", "75_REZ_AVENUE_GARE", "76_TREMIES_GARE", "77_TOITS_CENTRE", "78_LAMPADAIRES_RUES", "79_TERRAINS_SPORT", "80_RETOUCHE_TERRAINS", "81_BALCONS_VISSIGEN")
+# toutes les collections numérotées après 81 (quartiers, maisons, aménagements) restent au rendu
+dv.BATIMENTS = (*dv.BATIMENTS, *[c.name for c in bpy.data.collections if c.name.split("_")[0].isdigit() and int(c.name.split("_")[0]) > 81])
 dv.alleger({n: ((v[1].x, v[1].y), v[3]) for n, v in VUES.items()})
 sol = None
 dv.vider()
@@ -176,8 +243,13 @@ sc.render.image_settings.file_format = "JPEG"
 for nom, (pos, but, cam.lens, _) in VUES.items():
     oc.location = pos
     oc.rotation_euler = (but - pos).to_track_quat("-Z", "Y").to_euler()
-    sc.render.filepath = str(sortie / f"{nom}.jpg")
-    bpy.ops.render.render(write_still=True)
-    print("RAPPORT vue", sc.render.filepath, flush=True)
+    for amb in next((x[4:].split(",") for x in args if x.startswith("amb=")), [None]):
+        if amb:
+            from eclairages import regler
+
+            regler(amb)
+        sc.render.filepath = str(sortie / (f"{nom}_{amb}.jpg" if amb else f"{nom}.jpg"))
+        bpy.ops.render.render(write_still=True)
+        print("RAPPORT vue", sc.render.filepath, flush=True)
 print("RAPPORT contrôle terminé, rien enregistré")
 print("RESULTAT=OK", flush=True)

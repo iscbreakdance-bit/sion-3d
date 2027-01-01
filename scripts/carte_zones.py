@@ -18,34 +18,34 @@ ZONES = [
     ("Valère", 46.2339, 7.3649, FAIT, True, (15, 12)),
     ("Tourbillon", 46.2365, 7.3669, FAIT, True, (15, -30)),
     ("Planta", 46.2318, 7.3585, PARTIEL, True, (-150, 8)),
-    ("Gare, Cour de Gare", 46.2278, 7.3592, PARTIEL, True, (-20, 14)),
+    ("Gare, Cour de Gare", 46.2278, 7.3592, FAIT, True, (-20, 14)),
     ("Stade de Tourbillon", 46.2334, 7.3760, PARTIEL, True, (-70, -38)),
-    ("Grand-Champsec, hôpital", 46.2343, 7.3865, VOLUMES, True, (-30, 14)),
-    ("Petit-Champsec", 46.2257, 7.3819, VOLUMES, True, (-40, 10)),
-    ("Vissigen", 46.2292, 7.3725, VOLUMES, True, (-30, 14)),
-    ("Maragnénaz", 46.2218, 7.3893, VOLUMES, True, (-20, 14)),
-    ("Ancien Stand, patinoire", 46.2275, 7.3505, VOLUMES, True, (-150, 14)),
-    ("St-Guérin", 46.2308, 7.3492, VOLUMES, True, (-120, -20)),
-    ("Potences, Ronquoz", 46.2222, 7.3440, VOLUMES, True, (-60, 14)),
-    ("Platta", 46.2383, 7.3640, VOLUMES, True, (10, -34)),
-    ("Gravelone", 46.2362, 7.3515, VOLUMES, True, (-90, -30)),
-    ("Sitterie", 46.2401, 7.3592, VOLUMES, True, (-40, -34)),
-    ("La Muraz", 46.2346, 7.3336, VOLUMES, True, (-50, -30)),
+    ("Grand-Champsec, hôpital", 46.2343, 7.3865, PARTIEL, True, (-30, 14)),
+    ("Petit-Champsec", 46.2257, 7.3819, PARTIEL, True, (-40, 10)),
+    ("Vissigen", 46.2292, 7.3725, PARTIEL, True, (-30, 14)),
+    ("Maragnénaz", 46.2218, 7.3893, PARTIEL, True, (-20, 14)),
+    ("Ancien Stand, patinoire", 46.2275, 7.3505, PARTIEL, True, (-150, 14)),
+    ("St-Guérin", 46.2308, 7.3492, PARTIEL, True, (-120, -20)),
+    ("Potences, Ronquoz", 46.2222, 7.3440, PARTIEL, True, (-60, 14)),
+    ("Platta", 46.2383, 7.3640, PARTIEL, True, (10, -34)),
+    ("Gravelone", 46.2362, 7.3515, PARTIEL, True, (-90, -30)),
+    ("Sitterie", 46.2401, 7.3592, PARTIEL, True, (-40, -34)),
+    ("La Muraz", 46.2346, 7.3336, PARTIEL, True, (-50, -30)),
     ("Aéroport", 46.2196, 7.3300, PARTIEL, True, (-40, 14)),
-    ("Châteauneuf", 46.2190, 7.3045, VOLUMES, True, (-30, -34)),
-    ("Pont-de-la-Morge", 46.2241, 7.3140, VOLUMES, True, (-40, -34)),
-    ("Îles", 46.2125, 7.3260, VOLUMES, True, (-10, 14)),
-    ("Bramois", 46.2322, 7.4039, VOLUMES, True, (-30, 14)),
-    ("Uvrier", 46.2498, 7.4164, VOLUMES, True, (-60, -34)),
-    ("Turin", 46.2155, 7.3558, VOLUMES, True, (-20, 14)),
-    ("Salins", 46.2140, 7.3620, VOLUMES, True, (30, -10)),
-    ("Les Agettes", 46.2050, 7.3770, VOLUMES, True, (-40, 14)),
+    ("Châteauneuf", 46.2190, 7.3045, PARTIEL, True, (-30, -34)),
+    ("Pont-de-la-Morge", 46.2241, 7.3140, PARTIEL, True, (-40, -34)),
+    ("Îles", 46.2125, 7.3260, PARTIEL, True, (-10, 14)),
+    ("Bramois", 46.2322, 7.4039, PARTIEL, True, (-30, 14)),
+    ("Uvrier", 46.2498, 7.4164, PARTIEL, True, (-60, -34)),
+    ("Turin", 46.2155, 7.3558, PARTIEL, True, (-20, 14)),
+    ("Salins", 46.2140, 7.3620, PARTIEL, True, (30, -10)),
+    ("Les Agettes", 46.2050, 7.3770, PARTIEL, True, (-40, 14)),
 ]
 
 
 # au-delà de ce rayon (m), un quartier vert ou orange redevient « volumes seulement »
 RAYON = {"Vieille ville, Grand-Pont": 350, "Valère": 200, "Tourbillon": 220, "Planta": 220, "Gare, Cour de Gare": 260,
-         "Stade de Tourbillon": 180, "Aéroport": 350}
+         "Stade de Tourbillon": 180, "Aéroport": 350, "Vissigen": 380, "Grand-Champsec, hôpital": 380, "Petit-Champsec": 380, "Châteauneuf": 500, "St-Guérin": 380, "Platta": 300, "Îles": 400, "Maragnénaz": 350, "La Muraz": 350, "Turin": 350, "Salins": 400, "Les Agettes": 500, "Ancien Stand, patinoire": 300, "Potences, Ronquoz": 450, "Gravelone": 400, "Sitterie": 350, "Bramois": 500, "Uvrier": 500, "Pont-de-la-Morge": 400}
 
 
 def local(lat, lon):
@@ -104,7 +104,7 @@ for (nom, _, _, etat, fiche, (dx, dy)), (x, y) in zip(ZONES, pts):
     d.rounded_rectangle((boite[0] - 6, boite[1] - 4, boite[2] + 6, boite[3] + 4), 6, fill="white", outline=etat, width=3)
     d.text(pos, texte, font=police(22), fill="black")
 
-d.text((24, 16), "Sion 3D : avancement par quartier (31.12.2026, approximatif)", font=police(36), fill="black")
+d.text((24, 16), "Sion 3D : avancement par quartier (01.01.2027, approximatif)", font=police(36), fill="black")
 x = 24
 for couleur, texte in ((FAIT, "modèle le plus avancé (d'après photos, estimé)"), (PARTIEL, "en partie détaillé"),
                        (VOLUMES, "volumes seulement, façades inventées ou génériques")):
