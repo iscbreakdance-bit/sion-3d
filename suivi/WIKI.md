@@ -269,3 +269,4 @@ déjà présentes sont pratiquement épuisées : la suite demande de nouvelles r
 
 02.01 00 h 56 : 129 numéros de maison (doublons retirés), 2 hauteurs mesurées au LiDAR sur 106.
 02.01 01 h 05 : vue des toits du centre retentée avec moins de couches, encore coupée par la garde (16,4 Go) ; toits du centre non vérifiés de près.
+- commit 2027-01-02 03:48
