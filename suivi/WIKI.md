@@ -265,3 +265,7 @@ contrôle à l'image non fait (garde mémoire, 17 Go).
 
 01.01 23 h 35 : 112_PLAQUES_RUES et 113_NUMEROS_MAISONS enregistrés. Version 1.0 close (07_SUIVI/ARCHIVE_V1.md). Les données
 déjà présentes sont pratiquement épuisées : la suite demande de nouvelles requêtes OpenStreetMap (accord de l'auteur) ou des photos.
+- commit 2027-01-02 00:48
+
+02.01 00 h 56 : 129 numéros de maison (doublons retirés), 2 hauteurs mesurées au LiDAR sur 106.
+02.01 01 h 05 : vue des toits du centre retentée avec moins de couches, encore coupée par la garde (16,4 Go) ; toits du centre non vérifiés de près.

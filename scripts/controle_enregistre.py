@@ -148,6 +148,10 @@ if "plaques" in args:
     from plaques_rues import poser as poser_pl
 
     poser_pl()
+if "numeros2" in args:
+    from numeros_complement import poser as poser_n2
+
+    poser_n2()
 if "toits" in args:
     from toits_photo import poser
 
