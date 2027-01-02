@@ -17,9 +17,9 @@ ZONES = [
     ("Vieille ville, Grand-Pont", 46.2334, 7.3598, FAIT, True, (-230, -5)),
     ("Valère", 46.2339, 7.3649, FAIT, True, (15, 12)),
     ("Tourbillon", 46.2365, 7.3669, FAIT, True, (15, -30)),
-    ("Planta", 46.2318, 7.3585, PARTIEL, True, (-150, 8)),
+    ("Planta", 46.2318, 7.3585, PARTIEL, True, (22, -14)),
     ("Gare, Cour de Gare", 46.2278, 7.3592, FAIT, True, (-20, 14)),
-    ("Stade de Tourbillon", 46.2334, 7.3760, PARTIEL, True, (-70, -38)),
+    ("Stade de Tourbillon", 46.2334, 7.3760, FAIT, True, (-70, -38)),
     ("Grand-Champsec, hôpital", 46.2343, 7.3865, PARTIEL, True, (-30, 14)),
     ("Petit-Champsec", 46.2257, 7.3819, PARTIEL, True, (-40, 10)),
     ("Vissigen", 46.2292, 7.3725, PARTIEL, True, (-30, 14)),
@@ -95,6 +95,16 @@ for b in csv.DictReader(open(P / "07_SUIVI/carte_progression/batiments.csv")):
     proche = (pts[i][0] - x) ** 2 + (pts[i][1] - y) ** 2 <= RAYON.get(ZONES[i][0], 1e9) ** 2
     d.rectangle((cx - r, cy - r, cx + r, cy + r), fill=ZONES[i][3] if proche else VOLUMES)
 
+# ajouts du 02.01 comptés par zone (commerces nommés, haies), depuis les données OpenStreetMap utilisées par la maquette
+NB = [[0, 0] for _ in ZONES]
+for chemin, rang, garde in (("03_GEODATA/OSM_poi_2027-01-02/poi.json", 0, lambda t: "name" in t and ("shop" in t or t.get("amenity") in ("restaurant", "cafe", "bar", "pub", "fast_food", "bank", "pharmacy"))),
+                            ("03_GEODATA/OSM_details2_2027-01-02/details.json", 1, lambda t: t.get("barrier") == "hedge")):
+    for e in json.loads((P / chemin).read_text())["elements"]:
+        g = e if "lat" in e else e.get("center") or (e.get("geometry") or [None])[0]
+        if g and garde(e.get("tags", {})):
+            ex, ey = local(g["lat"], g["lon"])
+            NB[min(range(len(ZONES)), key=lambda i: (pts[i][0] - ex) ** 2 + (pts[i][1] - ey) ** 2)][rang] += 1
+
 for (nom, _, _, etat, fiche, (dx, dy)), (x, y) in zip(ZONES, pts):
     cx, cy = px(x, y)
     d.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), fill=etat, outline="black", width=2)
@@ -103,8 +113,14 @@ for (nom, _, _, etat, fiche, (dx, dy)), (x, y) in zip(ZONES, pts):
     boite = d.textbbox(pos, texte, font=police(22))
     d.rounded_rectangle((boite[0] - 6, boite[1] - 4, boite[2] + 6, boite[3] + 4), 6, fill="white", outline=etat, width=3)
     d.text(pos, texte, font=police(22), fill="black")
+    com, haies = NB[[z[0] for z in ZONES].index(nom)]
+    ajout = " · ".join(s for s in (f"{com} commerces" if com else "", f"{haies} haies" if haies else "") if s)
+    if nom == "Grand-Champsec, hôpital":
+        ajout += " · parking et ibis d'après photo"
+    if ajout:
+        d.text((pos[0], boite[3] + 6), ajout, font=police(18), fill=(30, 60, 130), stroke_width=3, stroke_fill="white")
 
-d.text((24, 16), "Sion 3D : avancement par quartier (01.01.2027, approximatif)", font=police(36), fill="black")
+d.text((24, 16), "Sion 3D : avancement par quartier (02.01.2027, approximatif)", font=police(36), fill="black")
 x = 24
 for couleur, texte in ((FAIT, "modèle le plus avancé (d'après photos, estimé)"), (PARTIEL, "en partie détaillé"),
                        (VOLUMES, "volumes seulement, façades inventées ou génériques")):

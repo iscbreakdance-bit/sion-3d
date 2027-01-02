@@ -156,6 +156,22 @@ if "enseignes" in args:
     from enseignes_commune import poser as poser_en
 
     poser_en()
+if "terrasses" in args:
+    from terrasses_pharmacies import poser as poser_te
+
+    poser_te()
+if "haies" in args:
+    from haies_golf import poser as poser_hg
+
+    poser_hg()
+if "champsec" in args:
+    from champsec_toits import poser as poser_ch
+
+    poser_ch()
+if "champsec2" in args:
+    from champsec_facades import poser as poser_cf
+
+    poser_cf()
 if "toits" in args:
     from toits_photo import poser
 
@@ -237,6 +253,7 @@ zone = next((x[5:] for x in args if x.startswith("zone=")), None)
 if zone:  # trois vues d'un quartier : aérienne, oblique, à hauteur de piéton sur le chemin le plus proche du centre
     from quartier_balcons import QUARTIERS, local
 
+    QUARTIERS = {**QUARTIERS, "Planta2": (46.2318, 7.3585), "Stade2": (46.2334, 7.3760)}  # absent de la liste des balcons
     c = local({"lat": QUARTIERS[zone][0], "lon": QUARTIERS[zone][1]})
     rues = [o.matrix_world @ v.co for n in ("05_ROUTES_SWISSTLM3D", "14_CHEMINS_SECTEUR", "36_ROUTES_FUSION")
             for o in bpy.data.collections[n].objects if o.type == "MESH" for v in o.data.vertices]
@@ -245,6 +262,15 @@ if zone:  # trois vues d'un quartier : aérienne, oblique, à hauteur de piéton
     z = Vector((0, 0, 1.7))
     VUES = {f"{zone}_1_aerien": (*drone(c.x, c.y, 380, 300), 30, 60), f"{zone}_2_oblique": (*drone(c.x, c.y, 100, 60), 30, 45),
             f"{zone}_3_pieton": (ici + z, la + z, 24, 30)}
+if "planta_vues" in args:  # cadré sur la place elle-même (61_PLANTA_V2)
+    from commun import sol_bvh as _sb
+    _s = _sb()
+    _p = [o.matrix_world @ v.co for o in bpy.data.collections["61_PLANTA_V2"].all_objects if o.type == "MESH" for v in o.data.vertices]
+    m = Vector(((min(p.x for p in _p) + max(p.x for p in _p)) / 2, (min(p.y for p in _p) + max(p.y for p in _p)) / 2, 0))
+    m.z = _s(m.x, m.y)
+    for cle, dx, dy, h, f in (("PL_haut", -35, -55, 45, 32), ("PL_pieton", -8, -42, 1.7, 24)):
+        x_, y_ = m.x + dx, m.y + dy
+        VUES[cle] = (Vector((x_, y_, (_s(x_, y_) if h < 3 else m.z) + h)), m + Vector((0, 0, 2)), f, 40)
 if "plaques" in args:  # gros plans sur une plaque de rue et un numéro proches du centre
     for cle, col_n, recul in (("N1_plaque", "112_PLAQUES_RUES", 5.0), ("N2_numero", "113_NUMEROS_MAISONS", 2.5)):
         o = min(bpy.data.collections[col_n].objects, key=lambda o: (o.location.x - 3320) ** 2 + (o.location.y - 85) ** 2)
@@ -257,6 +283,39 @@ if "enseignes" in args:  # une enseigne proche du point lat/lon donné (Bramois,
     vers = Vector((_m.sin(o.rotation_euler.z), -_m.cos(o.rotation_euler.z), 0))
     cible = o.location + Vector((0, 0, 2.0))
     VUES["E1_enseigne"] = (cible + vers * 8.0, cible, 35, 30)
+if "terrasses" in args:
+    import math as _m
+    bpy.context.view_layer.update()
+    for cle, col_n, h in (("T1_terrasse", "117_TERRASSES", 1.0), ("T2_pharmacie", "118_CROIX_PHARMACIES", 0.0)):
+        o = min(bpy.data.collections[col_n].objects, key=lambda o: (o.location.x - 3320) ** 2 + (o.location.y - 85) ** 2)
+        e = min(bpy.data.collections["115_ENSEIGNES_COMMUNE"].objects, key=lambda e: (e.location - o.location).length)
+        vers = Vector((_m.sin(e.rotation_euler.z), -_m.cos(e.rotation_euler.z), 0))
+        cote = Vector((-vers.y, vers.x, 0))
+        cible = o.location + Vector((0, 0, h))
+        VUES[cle] = (cible + (vers * 7.0 + cote * 4.0 + Vector((0, 0, 1.5)) if h else vers * 2.2 + cote * 2.6 + Vector((0, 0, -0.6))), cible, 32 if h else 24, 30)
+if "haies" in args:  # golf et plus grand groupe de haies, vus d'en haut en biais
+    import json as _j
+    from quartier_balcons import local as _loc
+    _E = _j.loads((Path(__file__).resolve().parent.parent / "03_GEODATA/OSM_details2_2027-01-02/details.json").read_text())["elements"]
+    for cle, pred in (("H1_golf", lambda t: t.get("golf") == "green"), ("H2_haie", lambda t: t.get("barrier") == "hedge")):
+        pts = [_loc(e["geometry"][0]) for e in _E if pred(e.get("tags", {})) and e.get("geometry")]
+        m = max(pts, key=lambda p: sum((p - q).length < 80 for q in pts))
+        o = next(o for o in bpy.data.collections["120_GOLF" if cle == "H1_golf" else "119_HAIES_CLOTURES"].objects)
+        z = min((v.co for v in o.data.vertices), key=lambda v: (v.xy - m).length_squared).z
+        VUES[cle] = (Vector((m.x - 45, m.y - 55, z + 35)), Vector((m.x, m.y, z)), 35, 40)
+if "champsec2" in args:
+    from quartier_balcons import local as _lc
+    from commun import sol_bvh as _sb2
+    import json as _j
+    _s = _sb2()
+    for _e in _j.loads((Path(__file__).resolve().parent.parent / "03_GEODATA/OSM_commune/batiments_tous.json").read_text())["elements"]:
+        if _e["id"] not in (236899353, 236899348):
+            continue
+        _r = [_lc(g) for g in _e["geometry"]]
+        _c = sum(_r, Vector((0, 0))) / len(_r)
+        _z = _s(_c.x, _c.y)
+        cle, recul = ("F1_parking", Vector((70, -65))) if _e["id"] == 236899353 else ("F2_ibis", Vector((-38, 30)))
+        VUES[cle] = (Vector((_c.x + recul.x, _c.y + recul.y, _z + 9)), Vector((_c.x, _c.y, _z + 7)), 28 if "ibis" in cle else 30, 35)
 choix = next((a[5:].split(",") for a in args if a.startswith("vues=")), None)
 if choix:
     VUES = {n: v for n, v in VUES.items() if n in choix}

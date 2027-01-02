@@ -276,3 +276,18 @@ déjà présentes sont pratiquement épuisées : la suite demande de nouvelles r
 115_ENSEIGNES_COMMUNE : 600 devantures avec le vrai nom (24 sans mur libre), 116_ABRIS : 1. Défaut trouvé et contourné : 383 des
 405 vitrines génériques de 38_DETAILS_RUE regardaient vers l'intérieur des murs (invisibles) ; remplacées côté rue pour les commerces nommés.
 Feux et arrêts de bus étaient déjà tous modélisés.
+- commit 2027-01-02 10:08
+
+02.01 10 h 45 : 117_TERRASSES (124 tables, établissements notés en terrasse) et 118_CROIX_PHARMACIES (13) enregistrés ; dossier rangé (RANGEMENT.md).
+
+02.01 : 119_HAIES_CLOTURES (444 haies, 29 clôtures), 120_GOLF (160 éléments), 121_PETITS_OUVRAGES (53) enregistrés ; 5 arbres retirés des greens (rangés, pas détruits).
+
+02.01 11 h : carte à jour (commerces et haies ajoutés par zone). Planta contrôlée partiellement : vue de la place impossible (mémoire, 3 essais) ; dans une rue proche, des fenêtres du rez passent sous le sol (à vérifier). Reste orange.
+
+02.01 midi : Stade de Tourbillon contrôlé (3 vues) : stade conforme à la photo depuis Tourbillon, passé au vert sur la carte (rayon 180 m, estimé). Reste : parcelle en terre peinte en rouge (feu demandé), tour et pavillon non modélisés.
+
+02.01 : parcelle OSM 239883997 près du stade repeinte en terre (79_TERRAINS_SPORT ; ancien matériau « SPORT resine rouge », pour revenir en arrière).
+
+02.01 : Grand-Champsec : 37 sapins retirés du chantier (rangés) ; 122_TOITS_CHAMPSEC (254 panneaux sur le parking, 9 verrières, positions relevées sur SWISSIMAGE).
+
+02.01 : 18 photos libres ajoutées (01_REFERENCES/refs_zones_2027-01-02, SOURCES.csv par quartier). 123_FACADES_CHAMPSEC : parking de l’hôpital (lames bois) et hôtel ibis d’après photo, enregistré. Grand-Champsec reste orange : hôpital et campus sans photo de près.

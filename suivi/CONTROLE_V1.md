@@ -38,3 +38,12 @@ tombent sur une fenêtre). Non vérifié de près : toits du centre (la vue dép
 ## Commerces (02.01)
 600 devantures avec le vrai nom, côté rue (formes et couleurs estimées, emplacement OpenStreetMap à quelques mètres près).
 Bureaux et cabinets médicaux non affichés. Les anciennes vitrines génériques enfouies dans les murs restent dans le fichier (invisibles).
+
+Terrasses (124 tables) et 13 croix de pharmacie ajoutées le 02.01 (mobilier et emplacement estimés ; 11 établissements sans enseigne ignorés).
+
+Haies, clôtures, golf et petits ouvrages ajoutés le 02.01 (hauteurs et formes estimées).
+
+Planta (02.01) : dans une rue proche du repère, le sol recouvre des fenêtres du rez-de-chaussée (non corrigé) ; la place elle-même n’a pas pu être revérifiée (mémoire).
+
+## Reste à photographier (02.01)
+Hôpital de près (et son extension), clinique SUVA, Institut central, écoles, immeubles av. du Grand-Champsec 13 et 15, rue des Casernes, route du Manège, rue de la Meunière.
