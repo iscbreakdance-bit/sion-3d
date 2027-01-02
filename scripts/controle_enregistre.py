@@ -152,6 +152,10 @@ if "numeros2" in args:
     from numeros_complement import poser as poser_n2
 
     poser_n2()
+if "enseignes" in args:
+    from enseignes_commune import poser as poser_en
+
+    poser_en()
 if "toits" in args:
     from toits_photo import poser
 
@@ -247,6 +251,12 @@ if "plaques" in args:  # gros plans sur une plaque de rue et un numéro proches 
         r = o.rotation_euler.z
         vers = Vector((__import__("math").sin(r), -__import__("math").cos(r), 0))
         VUES[cle] = (o.location + vers * recul, o.location.copy(), 35, 30)
+if "enseignes" in args:  # une enseigne proche du point lat/lon donné (Bramois, plus léger que le centre)
+    import math as _m
+    o = min((o for o in bpy.data.collections["115_ENSEIGNES_COMMUNE"].objects), key=lambda o: (o.location.x - 3320) ** 2 + (o.location.y - 85) ** 2)
+    vers = Vector((_m.sin(o.rotation_euler.z), -_m.cos(o.rotation_euler.z), 0))
+    cible = o.location + Vector((0, 0, 2.0))
+    VUES["E1_enseigne"] = (cible + vers * 8.0, cible, 35, 30)
 choix = next((a[5:].split(",") for a in args if a.startswith("vues=")), None)
 if choix:
     VUES = {n: v for n, v in VUES.items() if n in choix}

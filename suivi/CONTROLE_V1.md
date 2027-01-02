@@ -34,3 +34,7 @@ Rendus de contrôle : 10 à 15 Go par processus, plafond 16 Go respecté. Trois 
 Aéroport (piste, 182 voies, 24 héliports), 26 portes de hangar (estimées), 516 arbustes dans 67 jardins et parcs (estimés),
 7 boîtes à livres, 786 plaques avec les vrais noms de 440 rues, 129 numéros de maison (133 adresses dans la commune) (forme des plaques estimée ; certains numéros
 tombent sur une fenêtre). Non vérifié de près : toits du centre (la vue dépasse la mémoire).
+
+## Commerces (02.01)
+600 devantures avec le vrai nom, côté rue (formes et couleurs estimées, emplacement OpenStreetMap à quelques mètres près).
+Bureaux et cabinets médicaux non affichés. Les anciennes vitrines génériques enfouies dans les murs restent dans le fichier (invisibles).

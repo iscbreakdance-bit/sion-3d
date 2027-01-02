@@ -270,3 +270,9 @@ déjà présentes sont pratiquement épuisées : la suite demande de nouvelles r
 02.01 00 h 56 : 129 numéros de maison (doublons retirés), 2 hauteurs mesurées au LiDAR sur 106.
 02.01 01 h 05 : vue des toits du centre retentée avec moins de couches, encore coupée par la garde (16,4 Go) ; toits du centre non vérifiés de près.
 - commit 2027-01-02 03:48
+- commit 2027-01-02 07:08
+
+02.01 07 h 35 : téléchargement autorisé par l'auteur (OpenStreetMap : 1249 commerces, arrêts, feux, abris ; 03_GEODATA/OSM_poi_2027-01-02).
+115_ENSEIGNES_COMMUNE : 600 devantures avec le vrai nom (24 sans mur libre), 116_ABRIS : 1. Défaut trouvé et contourné : 383 des
+405 vitrines génériques de 38_DETAILS_RUE regardaient vers l'intérieur des murs (invisibles) ; remplacées côté rue pour les commerces nommés.
+Feux et arrêts de bus étaient déjà tous modélisés.
